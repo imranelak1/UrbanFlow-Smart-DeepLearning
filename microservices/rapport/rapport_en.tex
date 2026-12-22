@@ -1,0 +1,557 @@
+%% UrbanFlow Smart: final project report, in the SoftwareX article structure.
+%% Class and sections follow Elsevier's SoftwareX template (elsarticle, LPPL 1.2 or later).
+%% Compile with Tectonic, or with pdfLaTeX / XeLaTeX (two passes). No BibTeX run is needed.
+\documentclass[final,5p,times,twocolumn]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{XCharter}
+\usepackage[xcharter,vvarbb]{newtxmath}
+%% Upright math letters and digits in the text font, with both pdfTeX and XeTeX
+\SetSymbolFont{operators}{normal}{OT1}{XCharter-TLF}{m}{n}
+\SetSymbolFont{operators}{bold}{OT1}{XCharter-TLF}{b}{n}
+\usepackage{iftex}
+\iftutex
+  \setmonofont{Inconsolatazi4-Regular.otf}[Scale=.94,BoldFont=Inconsolatazi4-Bold.otf]
+\else
+  \usepackage[scaled=.94,varqu]{inconsolata}
+\fi
+\usepackage{microtype}
+\usepackage{graphicx,booktabs,tabularx,array,multirow,xcolor}
+\usepackage[font={small},labelfont=bf,labelsep=period,justification=justified,singlelinecheck=false]{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{url}
+\usepackage[hidelinks]{hyperref}
+
+\geometry{a4paper,left=14.5mm,right=14.5mm,top=22mm,bottom=20mm,headheight=12pt,headsep=14pt,footskip=24pt,columnsep=7mm}
+\definecolor{link}{HTML}{0B5A8A}
+\definecolor{band}{HTML}{E6EAED}
+\definecolor{deep}{HTML}{0B3B4A}
+\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link,
+  pdftitle={UrbanFlow Smart: a microservices platform for traffic speed forecasting and congestion alerts},
+  pdfauthor={Imrane Lakniti, Soufiane Fijaoui, Aymen El-Byazi}}
+\graphicspath{{figures/}}
+\setlength{\parindent}{1em}
+\setlength{\parskip}{0pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\tabcolsep}{4pt}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\dbltextfloatsep}{13pt plus 2pt minus 2pt}
+\renewcommand{\topfraction}{.92}
+\renewcommand{\dbltopfraction}{.92}
+\renewcommand{\bottomfraction}{.6}
+\renewcommand{\textfraction}{.05}
+\renewcommand{\floatpagefraction}{.8}
+\renewcommand{\dblfloatpagefraction}{.8}
+\setcounter{topnumber}{3}
+\setcounter{dbltopnumber}{3}
+\setlist{nosep,leftmargin=1.2em}
+\captionsetup[table]{skip=4pt}
+\captionsetup[subfigure]{font=footnotesize,labelfont=normalfont,justification=centering,singlelinecheck=true}
+\newcommand{\code}[1]{{\ttfamily\small #1}}
+\newcommand{\tcode}[1]{{\ttfamily\footnotesize #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\footnotesize\itshape I. Lakniti, S. Fijaoui, A. El-Byazi}
+\fancyhead[R]{\footnotesize\itshape UrbanFlow Smart, SAI-7 Group 2 (2026)}
+\fancyfoot[C]{\footnotesize\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\footnotesize\thepage}}
+
+\AtBeginDocument{\hypersetup{colorlinks=true,linkcolor=link,citecolor=link,urlcolor=link}}
+\begin{document}
+%% ---------------------------------------------------------------- First page
+\onecolumn
+\thispagestyle{first}
+\vspace*{-11mm}
+\noindent\rule{\textwidth}{.5pt}\par\vspace{4pt}
+\noindent\colorbox{band}{\parbox[c][19mm][c]{\dimexpr\textwidth-2\fboxsep}{\centering
+  {\small Microservices and deep learning project, class SAI-7, Group 2, subject 2.8}\\[5pt]
+  {\Large UrbanFlow Smart}\\[5pt]
+  {\small École Marocaine des Sciences de l'Ingénieur (EMSI), Marrakech, 2026--2027}}}\par\vspace{4pt}
+\noindent\rule{\textwidth}{2.6pt}\par
+\vspace{7mm}
+{\raggedright\LARGE UrbanFlow Smart: A microservices platform for traffic speed forecasting and congestion alerts based on graph deep learning\par}
+\vspace{4mm}
+{\raggedright\large Imrane Lakniti, Soufiane Fijaoui, Aymen El-Byazi\par}
+\vspace{2mm}
+{\raggedright\footnotesize\itshape École Marocaine des Sciences de l'Ingénieur (EMSI), Marrakech, Morocco\\
+Supervised by Pr. M. Lachgar and Pr. Oudghiri\par}
+\vspace{4mm}
+\noindent\rule{\textwidth}{.5pt}\par\vspace{3mm}
+\noindent
+\begin{minipage}[t]{.255\textwidth}\vspace{0pt}
+{A\,R\,T\,I\,C\,L\,E\enspace I\,N\,F\,O}\par\vspace{4pt}\hrule\vspace{6pt}
+{\footnotesize\raggedright\textit{Keywords:}\\ Traffic speed forecasting\\ Microservices\\ Event-driven architecture\\ Graph convolutional network\\ LSTM\\ Congestion alerts\\ PeMSD7-M\par}
+\end{minipage}\hfill
+\begin{minipage}[t]{.695\textwidth}\vspace{0pt}
+{A\,B\,S\,T\,R\,A\,C\,T}\par\vspace{4pt}\hrule\vspace{6pt}
+{\footnotesize\setlength{\parindent}{0pt}%
+Road operators need forecasts that they can request, trace and check. A trained model in a notebook does not provide this. This paper presents UrbanFlow Smart, a containerized platform that forecasts traffic speed 5 to 60 minutes ahead and raises congestion alerts. Five microservices behind an API gateway separate the road graph, the observations, the forecasts, the deep learning inference and the alerts. REST calls answer the user. A transactional outbox then publishes each forecast to RabbitMQ for the alert service. Three PyTorch models (LSTM, GCN-LSTM and a gated GCN-LSTM) are served on PeMSD7-M data from Los Angeles. On nine test days scored through the public API, the deployed GCN-LSTM reaches a root mean squared error of 7.01 mph on 26 sensors, 13.0\,\% below persistence. The platform sustains about 340 forecasts per second on one laptop. Forecasts continue when the alert service or the broker stops, and every event is delivered after the restart. Alerts are precise (0.83) but anticipate only 9\,\% of new congestion, which remains the main limit.\par}
+\end{minipage}
+\par\vspace{4mm}\noindent\rule{\textwidth}{.5pt}
+
+\vspace{6mm}
+\noindent{\small\textbf{Metadata}}\par\vspace{3mm}
+\begin{center}\footnotesize
+\begin{tabular}{@{}l L{60mm} L{92mm}@{}}
+\toprule
+Nr. & Code metadata description & UrbanFlow Smart\\
+\midrule
+C1 & Current code version & v1.1.0\\
+C2 & Permanent link to code/repository used for this code version & Delivered as \tcode{UrbanFlow\_Microservices\_v1.1.zip}. No public repository at this date.\\
+C3 & Permanent link to reproducible capsule & N/A\\
+C4 & Legal code license & Not chosen yet. PeMSD7-M and OpenStreetMap data keep their own terms.\\
+C5 & Code versioning system used & None in the delivered archive\\
+C6 & Software code languages, tools, and services used & Java 17, Python 3.12, JavaScript, Spring Boot 3.4, Spring Cloud Gateway MVC 4.2, FastAPI, PyTorch 2.7, RabbitMQ 4, PostgreSQL 16, Docker\\
+C7 & Compilation requirements, operating environments \& dependencies & Docker with Compose v2, a web browser, about 2.5~GB of free memory. Maven and the Python libraries are installed inside the images.\\
+C8 & Link to developer documentation/manual & \tcode{README.md} and \tcode{COURS-ET-TP.md} in the archive\\
+C9 & Support & SAI-7 Group 2, EMSI Marrakech\\
+\bottomrule
+\end{tabular}
+\end{center}
+\clearpage
+\twocolumn
+
+%% ---------------------------------------------------------------- 1
+\section{Motivation and significance}
+
+Short-term forecasts of traffic speed support route guidance, signal control and incident management. Deep learning models address this task with recurrent networks, which read the history of each sensor~\cite{lstm}, and with graph networks, which also use the links between sensors~\cite{gcn,stgcn,dcrnn}. Most of this work stops at the accuracy of the model on a benchmark~\cite{survey}.
+
+An operator asks other questions. Which sensor does this value describe? Which model version produced it? Which measurements were known at that time? Was the forecast right? A model file answers none of them. Sculley et al.\ observe that the learning code is only a small part of a real machine learning system, and that the data dependencies around it are costly to maintain~\cite{debt}. Traffic graphs add a specific risk. If two sensor columns are swapped, the matrix keeps its shape, the model still returns plausible speeds, and the result is wrong without any error message.
+
+Microservices divide an application into small services that own their data and communicate through explicit interfaces~\cite{fowler,newman}. This style fits the problem, because the road graph, the measurements, the forecasts and the model change for different reasons and at different times. Serving systems such as Clipper already isolate models behind a common interface~\cite{clipper}. Smart Factory applies a complete microservices architecture to predictive maintenance, from data ingestion to a dashboard~\cite{smartfactory}. UrbanFlow Smart follows the same approach for road traffic, with a smaller scope that runs on one laptop.
+
+The main contribution is the software integration. UrbanFlow Smart provides:
+\begin{itemize}
+\item a containerized architecture with five microservices, an API gateway and an event bus, in which each service owns its data;
+\item a forecast contract that checks sensor order, graph and history before each inference, and archives the model version with the result;
+\item an event-driven alert service that loses no event when a component stops;
+\item a web interface that compares departure times on a map and compares each forecast with the measured speed;
+\item evaluation scripts that score the deployed models through the public API, so that the reported accuracy is the accuracy of the running software.
+\end{itemize}
+
+The models come from a companion study by the same group~\cite{companion}. That study asks what the road graph brings to accuracy. The present paper describes the platform and measures it.
+
+%% ---------------------------------------------------------------- 2
+\section{Software description}
+\subsection{Software architecture}
+\subsubsection{Microservices design}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{architecture-en.pdf}
+\caption{Architecture of UrbanFlow Smart. The gateway is the only public entry point. It routes requests to the forecast service and to the three services in the grey frame. These four services store their data in the PostgreSQL database, each in its own schema (purple). Green arrows are internal REST calls. Orange arrows are events: the forecast service and the alert service never call each other.}
+\label{fig:arch}
+\end{figure*}
+
+\begin{table*}[t]
+\caption{Components of the platform. Each Spring Boot service has its own PostgreSQL schema and its own database role.}
+\label{tab:services}
+\footnotesize
+\begin{tabularx}{\textwidth}{@{}L{36mm} L{40mm} L{36mm} Y@{}}
+\toprule
+Component & Technology, internal port & Data owned & Responsibility\\
+\midrule
+\tcode{api-gateway} & Spring Cloud Gateway MVC, 8080 & Interface and map files & Serves the interface, routes the public API, answers 503 when a service is down\\
+\tcode{road-network-service} & Spring Boot, 8081 & \tcode{network}: sensors, links & Gives the ordered sensors and the adjacency matrix\\
+\tcode{traffic-data-service} & Spring Boot, 8082 & \tcode{traffic}: speeds, import jobs & Imports CSV files, returns complete 12-step windows, replays the test days\\
+\tcode{traffic-forecast-service} & Spring Boot, 8083 & \tcode{forecast}: predictions, outbox & Checks the inputs, calls the model, archives and evaluates forecasts, publishes events\\
+\tcode{ai-inference} & FastAPI and PyTorch, 8000 & Five weight files, read only & Runs the neural networks, without any database\\
+\tcode{alert-service} & Spring Boot, 8084 & \tcode{alerts}: events, alerts & Consumes events, stores congestion alerts with their severity\\
+\tcode{rabbitmq} & RabbitMQ 4, 5672 & Durable queues & Carries the events between services\\
+\tcode{postgres} & PostgreSQL 16, 5432 & Four schemas & Stores the data of the four Spring Boot services\\
+\bottomrule
+\end{tabularx}
+\end{table*}
+
+Fig.~\ref{fig:arch} shows the architecture and Table~\ref{tab:services} lists its components. The services follow the responsibilities of the domain. The road network service knows which sensors exist and how they are linked. The traffic data service knows the measured speeds. The forecast service coordinates a request. The inference service only computes. The alert service decides what deserves attention.
+
+Docker Compose starts eight containers on a private network. Only the gateway publishes a port, and only on the local interface of the machine. The inference service has no public route, because a raw call to the model would bypass the input checks. Each Spring Boot service connects to PostgreSQL with its own role. A test confirms that the role of the alert service cannot read the forecast tables. The services share one database server to keep the platform light. Moving a schema to another server changes one connection URL.
+
+\subsubsection{Synchronous calls and events}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{sequence-en.pdf}
+\caption{Processing of one forecast request. The client receives its answer at step 6. The alert service receives the event afterwards, from RabbitMQ.}
+\label{fig:seq}
+\end{figure*}
+
+The platform uses two communication styles (Fig.~\ref{fig:seq}). A forecast request is synchronous: the user waits for the curve, so the forecast service calls the network, data and inference services over REST and returns the result. Each internal call has a timeout, and an unreachable dependency gives HTTP 503.
+
+Alerts are asynchronous. The user does not need them to read the forecast, and other consumers may need them later, for example a notification service. The forecast service publishes a \code{forecast.created} event to the topic exchange \code{urbanflow.events}, and the alert service consumes it from a durable queue. A new consumer only needs its own queue. The forecast service does not change.
+
+Writing to a database and publishing to a broker are two separate operations, and a failure between them would lose an event. We use the transactional outbox pattern~\cite{patterns}. The forecast and its event are written in the same SQL transaction. A relay reads the pending events every 100~ms, publishes them as persistent messages, and marks them as sent only after RabbitMQ confirms that a queue holds them. Delivery is therefore at least once. The alert service records the event identifier as a primary key, so a repeated message has no effect. A message that fails five times moves to a dead-letter queue for inspection.
+
+\subsubsection{PeMSD7-M traffic dataset}
+
+\begin{table}[t]
+\caption{Extract of the PeMSD7-M speeds (mph) on 19 June 2012. Columns are sensor indices in the source file.}
+\label{tab:data}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}l *{5}{>{\raggedleft\arraybackslash}X}@{}}
+\toprule
+Time & 0 & 1 & 15 & 126 & 216\\
+\midrule
+07:00 & 36.0 & 66.9 & 62.6 & 65.7 & 68.7\\
+07:05 & 38.4 & 66.1 & 62.2 & 64.7 & 68.4\\
+07:10 & 36.9 & 67.1 & 62.7 & 62.7 & 67.6\\
+07:15 & 40.0 & 66.3 & 62.5 & 52.6 & 67.7\\
+07:20 & 43.2 & 66.3 & 62.7 & 40.8 & 67.4\\
+07:25 & 43.3 & 65.7 & 61.5 & 33.0 & 67.7\\
+07:30 & 39.1 & 66.3 & 62.7 & 25.6 & 67.9\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The platform replays PeMSD7-M~\cite{stgcn}, collected by the Caltrans PeMS system~\cite{pems} in District 7, Los Angeles. The dataset contains the average speed in miles per hour (mph) of 228 sensors, every five minutes, over the 44 weekdays of May and June 2012. Table~\ref{tab:data} shows an extract. Days are split in chronological order: 26 for training, 9 for validation and 9 for testing. The analysis view uses a connected corridor of 26 sensors. The route planner uses all 228 sensors.
+
+A forecast maps the last 12 readings (one hour) to the next 12. Windows never cross midnight, which gives 265 forecast origins per day, from 00:55 to 22:55, and 2,385 origins over the nine test days. The congestion threshold is $\theta=40$~mph (about 64~km/h), as in the companion study.
+
+\subsection{Software functionalities}
+\subsubsection{Input checks and graph}
+
+The road graph links sensors that are close on the road. With the road distance $d_{ij}$ in units of 10~km, the weight of a link is
+\begin{equation}
+A_{ij}=\begin{cases}\exp(-d_{ij}^2/0.1) & \text{if this value is at least }0.5,\\ 0 & \text{otherwise,}\end{cases}
+\label{eq:graph}
+\end{equation}
+with $A_{ii}=0$. The corridor has 75 links. The models use the normalized matrix with self-loops,
+\begin{equation}
+\hat A=\tilde D^{-1/2}(A+I)\tilde D^{-1/2},
+\end{equation}
+where $\tilde D$ is the degree matrix of $A+I$.
+
+Before each inference, the forecast service compares the ordered list of 26 sensor identifiers in the model catalogue, in the graph and in the observation window. A difference gives HTTP 409. So does a window with a missing reading. For the graph models, the inference service then rebuilds $\hat A$ from the received graph and compares it with the matrix stored in the model file. Such a forecast is therefore never computed on a graph that differs from the training graph.
+
+\subsubsection{Speed forecasting}
+
+Speeds are standardized per sensor with training statistics, $x=(v-\mu)/\sigma$. The service offers three models. The \textbf{LSTM} applies the same recurrent network to each sensor separately:
+\begin{equation}
+h_{i,t}=\mathrm{LSTM}(x_{i,t},h_{i,t-1}),\qquad \hat y_i=Wh_{i,12}+b\in\mathbb{R}^{12}.
+\end{equation}
+The \textbf{GCN-LSTM} adds a summary of the neighbours at each time step,
+\begin{equation}
+s_t=\mathrm{ReLU}(\hat A x_t W_g),\qquad z_{i,t}=[x_{i,t},\,s_{i,t}],
+\end{equation}
+and feeds $z_{i,t}$ to the LSTM. The \textbf{gated GCN-LSTM} learns how much of this summary to use,
+\begin{equation}
+g_{i,t}=\mathrm{sigmoid}\big(w^{\top}[x_{i,t},\,x_{i,t}-x_{i,t-1},\,s_{i,t}]+b\big),
+\end{equation}
+and replaces $s_{i,t}$ with $g_{i,t}s_{i,t}$. Each model returns the 12 future speeds in one pass. The weights are loaded once, when the container starts. Every answer contains the model version, which is archived with the forecast.
+
+\subsubsection{Congestion alerts}
+
+For each requested sensor, an alert marks the first forecast step below the threshold:
+\begin{equation}
+h_i^{*}=\min\{h\in\{1,\dots,12\}:\hat v_{i,h}<\theta\}.
+\label{eq:alert}
+\end{equation}
+The alert service stores the expected time, the lead time of $5h_i^{*}$ minutes and a severity level: severe below 25~mph, moderate from 25 to 40~mph. These limits match the colours of the map. Stored alerts remain available when the forecast service is stopped.
+
+\subsubsection{Route and departure planning}
+
+The planner lets a driver choose two places on a map of Los Angeles or Marrakech. The browser computes the route with the A* algorithm~\cite{astar} on a local OpenStreetMap network~\cite{osm}, so the places typed by the user never leave the browser. The platform only receives the city, the day and the time, and returns one observed row and 12 forecast rows for all sensors. The browser then matches the route with nearby sensors and compares the travel time of 13 departures over the next hour.
+
+\subsubsection{Public interface}
+
+\begin{table}[t]
+\caption{Main operations of the public API and the event contract.}
+\label{tab:api}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}L{42mm} Y@{}}
+\toprule
+Operation & Result\\
+\midrule
+\tcode{POST /api/predictions} & Creates a forecast, HTTP 201\\
+\tcode{GET /api/predictions/\{id\}} & Reads an archived forecast\\
+\tcode{GET .../\{id\}/evaluation} & MAE and RMSE against measured speeds\\
+\tcode{GET /api/alerts} & Latest alerts, with severity and lead time\\
+\tcode{GET /api/commute/\{city\}} & One observed and 12 forecast rows\\
+\tcode{POST /api/data/import} & Imports a CSV of observations\\
+\tcode{GET /api/models} & Model catalogue and versions\\
+\midrule
+Event \tcode{forecast.created} & Event ID, forecast ID, model, version, issue time, list of crossings\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:api} lists the main operations. The same API serves the web interface, the tests and the evaluation scripts. Invalid parameters give HTTP 400, incomplete history gives 409 and a stopped dependency gives 503.
+
+%% ---------------------------------------------------------------- 3
+\section{Illustrative examples}
+
+This section first shows the interface. It then reports the accuracy of the models, the quality of the alerts and the performance of the software. The interface is in French, the language of its users.
+
+\begin{figure*}[t]
+\centering
+\begin{subfigure}[t]{.485\textwidth}\centering
+\includegraphics[width=\linewidth]{screen-la.png}
+\caption{Route planner, Los Angeles. Colours show the forecast speed level.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.485\textwidth}\centering
+\includegraphics[width=\linewidth]{screen-marrakech.png}
+\caption{Route planner, Marrakech, with simulated speeds.}
+\end{subfigure}
+
+\vspace{7pt}
+\begin{subfigure}[t]{.485\textwidth}\centering
+\includegraphics[width=\linewidth]{screen-analysis.png}
+\caption{Analysis view: forecast (dashed) and measured speed (solid).}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{.485\textwidth}\centering
+\includegraphics[width=\linewidth]{screen-alerts.png}
+\caption{History: archived forecasts (top) and alerts received through RabbitMQ.}
+\end{subfigure}
+\caption{Web interface of UrbanFlow Smart.}
+\label{fig:ui}
+\end{figure*}
+
+\subsection{Route planner}
+
+Fig.~\ref{fig:ui}(a) shows a route in Los Angeles. The map colours the freeways covered by the 228 sensors at the chosen time. The user moves the cursor over the next hour and compares departures by arrival time or by driving time. Parts of the route without a nearby sensor are drawn in blue and use an indicative speed.
+
+Fig.~\ref{fig:ui}(b) shows Marrakech. The project has no sensor data for the city, so this mode is a transfer experiment. The LSTM trained on Los Angeles is applied to 51 virtual points. Their speeds are simulated from the mean speeds of 26 scooter rides published by Goucheg et al.~\cite{marrakech}. Users can also import their own 12 readings. The interface labels these results as experimental, because their accuracy in Marrakech is unknown.
+
+\subsection{Forecast analysis and alert history}
+
+In the analysis view (Fig.~\ref{fig:ui}(c)), the user selects a sensor, a time, a model and a horizon. The page shows the forecast next to the speeds that were measured later, with the errors of this request. The history page (Fig.~\ref{fig:ui}(d)) lists archived forecasts and the alerts received by the alert service.
+
+Fig.~\ref{fig:case} shows three forecasts for sensor 126 (station 718335, I-10 East) on the first test day. At 06:45, traffic is free (68.1~mph). The forecast falls below 40~mph at 07:25, and the measured speed does the same (33.0~mph). The forecast issued at 07:00 places the start of congestion at 07:45, which is 20 minutes too late. At 07:30, congestion is present, and the forecast stays between 22 and 24~mph for speeds measured between 18 and 24~mph. The model describes established congestion well, but its estimate of the start changes from one request to the next.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{case-en.pdf}
+\caption{Measured speed and three GCN-LSTM forecasts returned by the platform, sensor 126, 19 June 2012.}
+\label{fig:case}
+\end{figure}
+
+\subsection{Setup and metrics}
+
+For $n$ pairs of forecast $\hat v$ and measured speed $v$, we report
+\begin{equation}
+\mathrm{MAE}=\frac1n\sum|\hat v-v|,\qquad \mathrm{RMSE}=\sqrt{\frac1n\sum(\hat v-v)^2}.
+\end{equation}
+RMSE gives more weight to large errors. Persistence, which repeats the last measured speed, is the reference.
+
+Two sets of results must be kept apart. The \emph{companion study} compares tuned architectures offline~\cite{companion}. The \emph{deployed models} are the weight files inside the platform. They are smaller networks from an earlier training run of the project, with 2,892 to 4,083 parameters. We measured them through the public API: a script imported the nine test days, requested every forecast and compared the answers with the measured speeds.
+
+\subsection{Model benchmark (companion study)}
+
+\begin{table}[t]
+\caption{Offline benchmark on the 26-sensor corridor, from the companion study~\cite{companion}. Errors in mph over the 12 horizons and the nine test days, mean over three training runs (five for random graphs). Bold: best value in the table.}
+\label{tab:bench}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Y r r r@{}}
+\toprule
+Model & Parameters & MAE & RMSE\\
+\midrule
+Persistence & 0 & 4.03 & 8.06\\
+Shared LSTM & 113,676 & 3.97 & 7.13\\
+26 independent LSTMs & 2,955,576 & 3.84 & 6.91\\
+LSTM + regional mean & \textbf{13,452} & \textbf{3.78} & 6.75\\
+GCN-LSTM, road graph & 72,204 & 3.86 & 6.83\\
+GCN-LSTM, random graphs & 72,204 & 3.83 & \textbf{6.74}\\
+Gated GCN-LSTM & 72,271 & 3.89 & 6.81\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:bench} summarizes the companion study. The GCN-LSTM is better than the shared LSTM (6.83 against 7.13~mph). Random graphs with the same number of links do as well as the road graph, and so does an LSTM that receives the mean speed of the corridor. The gain comes from sharing information between sensors, and not from the exact road topology. For the platform, this result means that the inference service must accept several types of model, and that the graph belongs in a separate service that can evolve.
+
+\subsection{Accuracy of the deployed models}
+
+\begin{table}[t]
+\caption{Accuracy measured through the public API on the nine test days. Errors in mph. RMSE is also given at three horizons. Bold: best value of each group.}
+\label{tab:deployed}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Y r r r r r@{}}
+\toprule
+ & & & \multicolumn{3}{c}{RMSE at}\\
+\cmidrule(l){4-6}
+Model & MAE & RMSE & 15 min & 30 min & 60 min\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{26-sensor corridor, 744,120 forecast values}}\\
+Persistence & \textbf{4.032} & 8.059 & 5.12 & 7.71 & 11.19\\
+LSTM & 4.065 & 7.299 & 4.82 & 7.12 & 9.85\\
+GCN-LSTM & 4.050 & \textbf{7.009} & \textbf{4.73} & \textbf{6.90} & \textbf{9.35}\\
+Gated GCN-LSTM & 4.307 & 7.632 & 5.10 & 7.41 & 10.30\\
+\midrule
+\multicolumn{6}{@{}l}{\textit{228-sensor network, 6,525,360 forecast values}}\\
+Persistence & \textbf{3.598} & 7.160 & 4.71 & 6.89 & 9.80\\
+GCN-LSTM & 3.779 & \textbf{6.740} & \textbf{4.66} & \textbf{6.60} & \textbf{8.94}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{accuracy-en.pdf}
+\caption{RMSE of the deployed models at each forecast horizon, on the nine test days.}
+\label{fig:acc}
+\end{figure}
+
+Table~\ref{tab:deployed} and Fig.~\ref{fig:acc} give the accuracy of the running software. On the corridor, the GCN-LSTM has the lowest RMSE, 13.0\,\% below persistence and 4.0\,\% below the LSTM. The gain grows with the horizon, from 4.3\,\% at 5 minutes to 16.4\,\% at 60 minutes. On the full network, the RMSE is 5.9\,\% below persistence.
+
+The MAE does not improve. No deployed model has a lower MAE than persistence. Traffic is stable most of the time, and repeating the last value is then hard to beat. The models reduce the large errors, which weigh more in the RMSE. The gated model is the weakest of the three because its weights come from a short pilot run of six epochs on one training window in eight. The tuned models of Table~\ref{tab:bench} have lower errors. Replacing the weight files is the first improvement to make, and the model catalogue allows it without changing the other services.
+
+\subsection{Congestion changes and alert quality}
+
+\begin{table}[t]
+\caption{MAE (mph) by change of state between the forecast origin and the target, with the 40~mph threshold. Corridor, nine test days. Bold: best value.}
+\label{tab:change}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Y r r r r@{}}
+\toprule
+Change & Share & Persist. & LSTM & GCN-LSTM\\
+\midrule
+Stays free & 77.9\,\% & \textbf{2.46} & 2.58 & 2.62\\
+Enters congestion & 3.3\,\% & 22.41 & 21.04 & \textbf{19.68}\\
+Leaves congestion & 3.3\,\% & 24.26 & 17.85 & \textbf{15.33}\\
+Stays congested & 15.4\,\% & \textbf{3.70} & 4.95 & 5.47\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\caption{Alerts for new congestion: the sensor is at 40~mph or more when the forecast is issued, and the question is whether it falls below 40~mph within the hour (4,583 cases out of 50,413). Bold: best value.}
+\label{tab:alerts}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Y r r r r r@{}}
+\toprule
+Model & Correct & False & Precision & Recall & F1\\
+\midrule
+LSTM & 256 & \textbf{58} & 0.815 & 0.056 & 0.105\\
+GCN-LSTM & \textbf{417} & 88 & \textbf{0.826} & \textbf{0.091} & \textbf{0.164}\\
+Gated GCN-LSTM & 183 & 61 & 0.750 & 0.040 & 0.076\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+Table~\ref{tab:change} separates stable traffic from changes. When the state does not change, errors are small. When a sensor enters or leaves congestion, the MAE of the GCN-LSTM is 2.8 to 7.5 times higher. It is still the best model in these two cases.
+
+The operator mainly wants to know about congestion that has not started yet. Table~\ref{tab:alerts} measures this case with the rule of Eq.~(\ref{eq:alert}). When the GCN-LSTM raises such an alert, it is correct 83\,\% of the time, and the predicted start is within 10 minutes of the real one in 70\,\% of the correct alerts. However, it finds only 9\,\% of the new congestion. The companion study reaches the same conclusion with other weights: the models follow congestion and rarely anticipate it~\cite{companion}. An alert from the platform is therefore a reliable signal, but the absence of an alert does not mean that the road will stay free.
+
+\subsection{Software performance}
+
+\begin{table}[t]
+\caption{Load test on the public gateway. Each client sends a new request when it receives the previous answer. Median of three runs of 10~s per level. Latency in ms.}
+\label{tab:load}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}r >{\raggedleft\arraybackslash}X r r >{\raggedleft\arraybackslash}X r r@{}}
+\toprule
+ & \multicolumn{3}{c}{Forecast, 1 sensor} & \multicolumn{3}{c}{City map, 228 sensors}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Clients & Req./s & P50 & P95 & Req./s & P50 & P95\\
+\midrule
+1 & 151 & 5.7 & 11.2 & 89 & 9.8 & 19.4\\
+2 & 256 & 6.8 & 12.7 & 152 & 11.2 & 25.0\\
+4 & \textbf{338} & 10.2 & 21.4 & 163 & 19.5 & 51.5\\
+8 & 336 & 19.7 & 42.6 & 204 & 35.6 & 66.1\\
+16 & 332 & 42.4 & 86.7 & 210 & 69.9 & 132.2\\
+32 & 328 & 83.6 & 187.9 & \textbf{239} & 132.7 & 206.0\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{table}[t]
+\caption{Infrastructure metrics of the platform on one laptop.}
+\label{tab:infra}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}Y r L{30mm}@{}}
+\toprule
+Metric & Value & Conditions\\
+\midrule
+Forecast latency (P95) & 11.2 ms & 1 client\\
+Event delivery (P50 / P95) & 75 / 110 ms & 8 clients, from the forecast to the stored alert\\
+Failed requests & 0 of 82,792 & All load levels\\
+Memory, all containers & 2.2 GB & 8 clients\\
+Most loaded container & 1.5 cores & 8 clients, inference\\
+Start of the platform & 23 s & Images already built\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The measurements were made on a MacBook Air with an Apple M4 processor. Docker had 10 CPU cores and 7.7~GB of memory, and other containers were running on the same machine, so the values are indicative. A forecast request crosses the gateway, makes four internal calls, runs the model and writes to the database. The city map request returns 2,964 speeds.
+
+Table~\ref{tab:load} gives the results under load. Throughput increases up to four clients, then stays close to 330 forecasts per second while the latency grows. At eight clients, the inference container uses about 1.5 CPU cores, more than any other service. It is the first service to replicate, which is easier because it holds no data. The three runs differ: at eight clients they give between 244 and 393 forecasts per second.
+
+An event reaches the alert table in 75~ms (median) at eight clients. Most of this delay comes from the relay, which reads the outbox every 100~ms. Table~\ref{tab:infra} lists the other metrics. At the nominal use of the platform, which is one forecast per sensor every five minutes, 228 sensors would need less than one request per second.
+
+\subsection{Fault tolerance}
+
+\begin{table}[t]
+\caption{Behaviour when one component is stopped. In the first two cases, 50 forecasts are requested during the failure.}
+\label{tab:fault}
+\footnotesize
+\begin{tabularx}{\columnwidth}{@{}L{17mm} Y L{25mm}@{}}
+\toprule
+Stopped & During the failure & After the restart\\
+\midrule
+Alert service & 50 of 50 forecasts created. 50 events wait in the queue. Alerts answer 503. & All events stored after 4.0 s\\
+RabbitMQ & 50 of 50 forecasts created. 50 events wait in the outbox. Stored alerts stay readable. & All events stored after 6.3 s\\
+Inference & New forecasts answer 503 and nothing is archived. Archive, evaluation and alerts answer 200. & First new forecast after 1.9 s\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+A script stops one component at a time and checks the rest of the platform (Table~\ref{tab:fault}). The failure of the alert service or of the broker does not affect forecasts. The failure of the inference service blocks new forecasts only. After all tests, including the load tests, the database contained 137,804 forecasts and the alert service had recorded exactly the same number of events, without duplicates and with an empty dead-letter queue.
+
+These tests also improved the software. At first, the gateway waited more than 30~s for a stopped service, and Java kept a failed name lookup in memory for 10~s after the restart. A connection timeout of two seconds and a shorter DNS cache removed both problems.
+
+%% ---------------------------------------------------------------- 4
+\section{Impact}
+
+For an operator, UrbanFlow Smart links each forecast to a sensor, a model version and an issue time, and lets anyone check it against the measured speed. The planner shows how the same forecasts can help a driver choose a departure time.
+
+For research, the platform gives a fixed protocol for comparing traffic models under service conditions. A new model is added as a weight file with its sensor order, its graph and its normalization statistics. The same script then scores it through the API on the nine test days. The companion study~\cite{companion} raises questions that can be tested this way: directed graphs, learned graphs, or inputs such as incidents and weather.
+
+For teaching, the project is a complete example of concepts that are often presented separately: an API gateway, one schema per service, synchronous and asynchronous communication, the outbox pattern, idempotent consumers and failure tests. A student can stop a container and see which functions continue. The archive contains a lab sheet based on these scenarios.
+
+The work has several limits. The data come from Los Angeles in 2012, and the test covers nine weekdays. The platform replays recorded data and has not been connected to live sensors. The Marrakech mode has no local validation. The alerts miss most new congestion. The deployed weights are less accurate than the tuned models of the companion study. The platform has no authentication and must stay on a local machine. Finally, the performance tests use one laptop and one instance of each service.
+
+%% ---------------------------------------------------------------- 5
+\section{Conclusions}
+
+UrbanFlow Smart turns traffic forecasting models into a service that can be requested, traced and checked. Five microservices and a gateway separate the graph, the data, the forecasts, the inference and the alerts. REST calls give the user an immediate answer, and events deliver alerts without slowing the forecast or depending on the availability of the alert service.
+
+Measured through its public API on nine test days, the deployed GCN-LSTM has an RMSE of 7.01~mph on the corridor, 13.0\,\% below persistence. Its alerts for new congestion are precise but rare. The architecture behaves as intended: forecasts survive the failure of the alert service and of the broker, and no event was lost in our tests.
+
+Future work will deploy the tuned models of the companion study, add a live data source, and combine the speed forecast with incident data to anticipate congestion earlier. Authentication and several instances of the inference service are needed before any use outside a local machine.
+
+%% ---------------------------------------------------------------- Back matter
+\section*{CRediT authorship contribution statement}
+\textbf{Imrane Lakniti, Soufiane Fijaoui, Aymen El-Byazi:} the three authors contributed equally to the design, the software, the experiments, the analysis and the writing.
+
+\section*{Acknowledgements}
+The authors thank Pr.~M.~Lachgar and Pr.~Oudghiri for their supervision, and EMSI Marrakech for its support.
+
+\begin{thebibliography}{99}
+\footnotesize
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}
+\bibitem{lstm} Hochreiter S, Schmidhuber J. Long short-term memory. Neural Comput 1997;9(8):1735--80.
+\bibitem{gcn} Kipf TN, Welling M. Semi-supervised classification with graph convolutional networks. In: International conference on learning representations (ICLR); 2017.
+\bibitem{stgcn} Yu B, Yin H, Zhu Z. Spatio-temporal graph convolutional networks: a deep learning framework for traffic forecasting. In: Proceedings of the 27th international joint conference on artificial intelligence (IJCAI); 2018. p. 3634--40. \href{https://doi.org/10.24963/ijcai.2018/505}{doi:10.24963/ijcai.2018/505}.
+\bibitem{dcrnn} Li Y, Yu R, Shahabi C, Liu Y. Diffusion convolutional recurrent neural network: data-driven traffic forecasting. In: International conference on learning representations (ICLR); 2018.
+\bibitem{survey} Jiang W, Luo J. Graph neural network for traffic forecasting: a survey. Expert Syst Appl 2022;207:117921.
+\bibitem{debt} Sculley D, Holt G, Golovin D, Davydov E, Phillips T, Ebner D, et al. Hidden technical debt in machine learning systems. In: Advances in neural information processing systems 28; 2015. p. 2503--11.
+\bibitem{fowler} Lewis J, Fowler M. Microservices; 2014. \url{https://martinfowler.com/articles/microservices.html}.
+\bibitem{newman} Newman S. Building microservices: designing fine-grained systems. 2nd ed. O'Reilly Media; 2021.
+\bibitem{clipper} Crankshaw D, Wang X, Zhou G, Franklin MJ, Gonzalez JE, Stoica I. Clipper: a low-latency online prediction serving system. In: 14th USENIX symposium on networked systems design and implementation (NSDI); 2017. p. 613--27.
+\bibitem{smartfactory} Tabbaa H, Ouedrhiri O, Kazaz M, Zaia Y, Baba M, Alichane D, et al. Smart Factory: a real-time predictive maintenance platform based on microservices architecture and deep learning. SoftwareX 2026;34:102730. \href{https://doi.org/10.1016/j.softx.2026.102730}{doi:10.1016/j.softx.2026.102730}.
+\bibitem{companion} Lakniti I, Fijaoui S, El-Byazi A. Does the road graph matter? A controlled benchmark of per-sensor LSTM, GCN-LSTM and a regime-gated GCN-LSTM for traffic speed forecasting. Project article, revised version, SAI-7 Group 2, EMSI Marrakech; 2026.
+\bibitem{patterns} Richardson C. Microservices patterns: with examples in Java. Manning; 2018.
+\bibitem{pems} Chen C, Petty K, Skabardonis A, Varaiya P, Jia Z. Freeway performance measurement system: mining loop detector data. Transp Res Rec 2001;1748(1):96--102.
+\bibitem{astar} Hart PE, Nilsson NJ, Raphael B. A formal basis for the heuristic determination of minimum cost paths. IEEE Trans Syst Sci Cybern 1968;4(2):100--7.
+\bibitem{osm} OpenStreetMap contributors. OpenStreetMap data, Open Database License 1.0. \url{https://www.openstreetmap.org/copyright}.
+\bibitem{marrakech} Goucheg A, Tajer A, Boulghasoul Z. Smartphone IMU/GNSS dataset of urban 50 cc scooter riding in Marrakech, Morocco. Mendeley Data, V1; 2026. \href{https://doi.org/10.17632/ydxdfm547d.1}{doi:10.17632/ydxdfm547d.1}.
+\end{thebibliography}
+
+\section*{Executable software version}
+In the project folder, run \code{sh start.sh}, then open \url{http://127.0.0.1:8080}. The command \code{python3 tests/verify.py} checks the running platform.
+\end{document}

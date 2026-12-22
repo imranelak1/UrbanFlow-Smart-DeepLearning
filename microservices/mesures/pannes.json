@@ -1,0 +1,31 @@
+{
+  "alertServiceStopped": {
+    "requests": 50,
+    "created": 50,
+    "queued": 50,
+    "alertsHttp": 503,
+    "secondsToCatchUp": 4.05
+  },
+  "rabbitmqStopped": {
+    "requests": 50,
+    "created": 50,
+    "pendingInOutbox": 50,
+    "alertsHttp": 200,
+    "secondsToCatchUp": 6.26
+  },
+  "inferenceStopped": {
+    "newForecastHttp": 503,
+    "archiveHttp": 200,
+    "evaluationHttp": 200,
+    "alertsHttp": 200,
+    "archivedRowsAdded": 0,
+    "secondsToFirstForecast": 1.87
+  },
+  "final": {
+    "forecasts": 7617,
+    "events": 7617,
+    "distinctForecastsInAlerts": 7617,
+    "deadLetters": 0
+  },
+  "crossSchemaRead": "denied"
+}

@@ -1,0 +1,427 @@
+{
+  "baseUrl": "http://127.0.0.1:8080",
+  "issuedAt": "2012-06-19T07:30:00",
+  "graphId": 1,
+  "sensorIds": [
+    0,
+    1,
+    4,
+    7,
+    8,
+    11,
+    15,
+    108,
+    109,
+    114,
+    115,
+    118,
+    120,
+    123,
+    124,
+    126,
+    127,
+    129,
+    130,
+    132,
+    133,
+    136,
+    139,
+    144,
+    147,
+    216
+  ],
+  "graphEdges": 75,
+  "historySteps": 12,
+  "latestHistoryMphSensor126": 25.6,
+  "forecastRuns": [
+    {
+      "forecast": {
+        "predictionId": "9445931a-53f0-40f5-a39d-a626ecda11c6",
+        "model": "gcn_lstm",
+        "modelVersion": "distance-0",
+        "issuedAt": "2012-06-19T07:30:00",
+        "latencyMs": 2.527833000044666,
+        "points": [
+          {
+            "sensorId": 126,
+            "stepAhead": 1,
+            "targetTime": "2012-06-19T07:35:00",
+            "predictedMph": 22.181245803833008
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 2,
+            "targetTime": "2012-06-19T07:40:00",
+            "predictedMph": 22.266395568847656
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 3,
+            "targetTime": "2012-06-19T07:45:00",
+            "predictedMph": 22.332799911499023
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 4,
+            "targetTime": "2012-06-19T07:50:00",
+            "predictedMph": 22.492353439331055
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 5,
+            "targetTime": "2012-06-19T07:55:00",
+            "predictedMph": 22.56101417541504
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 6,
+            "targetTime": "2012-06-19T08:00:00",
+            "predictedMph": 22.611896514892578
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 7,
+            "targetTime": "2012-06-19T08:05:00",
+            "predictedMph": 22.564897537231445
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 8,
+            "targetTime": "2012-06-19T08:10:00",
+            "predictedMph": 22.593679428100586
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 9,
+            "targetTime": "2012-06-19T08:15:00",
+            "predictedMph": 22.862117767333984
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 10,
+            "targetTime": "2012-06-19T08:20:00",
+            "predictedMph": 23.13426399230957
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 11,
+            "targetTime": "2012-06-19T08:25:00",
+            "predictedMph": 23.518802642822266
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 12,
+            "targetTime": "2012-06-19T08:30:00",
+            "predictedMph": 24.032615661621094
+          }
+        ],
+        "alerts": [
+          {
+            "sensorId": 126,
+            "expectedAt": "2012-06-19T07:35:00",
+            "predictedMph": 22.181245803833008
+          }
+        ]
+      },
+      "roundTripMs": 29.727416986133903,
+      "evaluation": {
+        "mae": 3.2157992362976073,
+        "rmse": 3.42931394691344,
+        "observedCount": 12
+      }
+    },
+    {
+      "forecast": {
+        "predictionId": "98ab323b-2a8b-4535-b0c9-cc6757d60212",
+        "model": "lstm",
+        "modelVersion": "shared-0",
+        "issuedAt": "2012-06-19T07:30:00",
+        "latencyMs": 0.9064590000207318,
+        "points": [
+          {
+            "sensorId": 126,
+            "stepAhead": 1,
+            "targetTime": "2012-06-19T07:35:00",
+            "predictedMph": 23.628787994384766
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 2,
+            "targetTime": "2012-06-19T07:40:00",
+            "predictedMph": 22.433609008789062
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 3,
+            "targetTime": "2012-06-19T07:45:00",
+            "predictedMph": 21.68223762512207
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 4,
+            "targetTime": "2012-06-19T07:50:00",
+            "predictedMph": 21.332773208618164
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 5,
+            "targetTime": "2012-06-19T07:55:00",
+            "predictedMph": 21.077594757080078
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 6,
+            "targetTime": "2012-06-19T08:00:00",
+            "predictedMph": 20.8252010345459
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 7,
+            "targetTime": "2012-06-19T08:05:00",
+            "predictedMph": 20.317232131958008
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 8,
+            "targetTime": "2012-06-19T08:10:00",
+            "predictedMph": 20.23271369934082
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 9,
+            "targetTime": "2012-06-19T08:15:00",
+            "predictedMph": 19.814489364624023
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 10,
+            "targetTime": "2012-06-19T08:20:00",
+            "predictedMph": 19.701791763305664
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 11,
+            "targetTime": "2012-06-19T08:25:00",
+            "predictedMph": 19.563570022583008
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 12,
+            "targetTime": "2012-06-19T08:30:00",
+            "predictedMph": 19.539047241210938
+          }
+        ],
+        "alerts": [
+          {
+            "sensorId": 126,
+            "expectedAt": "2012-06-19T07:35:00",
+            "predictedMph": 23.628787994384766
+          }
+        ]
+      },
+      "roundTripMs": 23.273291997611523,
+      "evaluation": {
+        "mae": 1.1711186726888023,
+        "rmse": 1.4734276947072216,
+        "observedCount": 12
+      }
+    },
+    {
+      "forecast": {
+        "predictionId": "c778ac0c-39da-4807-980b-ff4d6e975930",
+        "model": "gated_gcn_lstm",
+        "modelVersion": "gated_distance-0",
+        "issuedAt": "2012-06-19T07:30:00",
+        "latencyMs": 0.6413329999759299,
+        "points": [
+          {
+            "sensorId": 126,
+            "stepAhead": 1,
+            "targetTime": "2012-06-19T07:35:00",
+            "predictedMph": 26.669736862182617
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 2,
+            "targetTime": "2012-06-19T07:40:00",
+            "predictedMph": 29.036251068115234
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 3,
+            "targetTime": "2012-06-19T07:45:00",
+            "predictedMph": 24.078624725341797
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 4,
+            "targetTime": "2012-06-19T07:50:00",
+            "predictedMph": 24.828231811523438
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 5,
+            "targetTime": "2012-06-19T07:55:00",
+            "predictedMph": 25.799684524536133
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 6,
+            "targetTime": "2012-06-19T08:00:00",
+            "predictedMph": 25.23719024658203
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 7,
+            "targetTime": "2012-06-19T08:05:00",
+            "predictedMph": 27.624359130859375
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 8,
+            "targetTime": "2012-06-19T08:10:00",
+            "predictedMph": 26.085607528686523
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 9,
+            "targetTime": "2012-06-19T08:15:00",
+            "predictedMph": 26.25278091430664
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 10,
+            "targetTime": "2012-06-19T08:20:00",
+            "predictedMph": 28.224485397338867
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 11,
+            "targetTime": "2012-06-19T08:25:00",
+            "predictedMph": 28.424591064453125
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 12,
+            "targetTime": "2012-06-19T08:30:00",
+            "predictedMph": 32.001220703125
+          }
+        ],
+        "alerts": [
+          {
+            "sensorId": 126,
+            "expectedAt": "2012-06-19T07:35:00",
+            "predictedMph": 26.669736862182617
+          }
+        ]
+      },
+      "roundTripMs": 16.106790979392827,
+      "evaluation": {
+        "mae": 7.121896998087564,
+        "rmse": 7.56807455632354,
+        "observedCount": 12
+      }
+    },
+    {
+      "forecast": {
+        "predictionId": "ba871683-73c6-4424-85da-54b1a2df5158",
+        "model": "gcn_lstm",
+        "modelVersion": "distance-0",
+        "issuedAt": "2012-06-19T07:30:00",
+        "latencyMs": 0.9308749999945576,
+        "points": [
+          {
+            "sensorId": 126,
+            "stepAhead": 1,
+            "targetTime": "2012-06-19T07:35:00",
+            "predictedMph": 22.181245803833008
+          },
+          {
+            "sensorId": 0,
+            "stepAhead": 1,
+            "targetTime": "2012-06-19T07:35:00",
+            "predictedMph": 36.0997314453125
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 2,
+            "targetTime": "2012-06-19T07:40:00",
+            "predictedMph": 22.266395568847656
+          },
+          {
+            "sensorId": 0,
+            "stepAhead": 2,
+            "targetTime": "2012-06-19T07:40:00",
+            "predictedMph": 35.791351318359375
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 3,
+            "targetTime": "2012-06-19T07:45:00",
+            "predictedMph": 22.332799911499023
+          },
+          {
+            "sensorId": 0,
+            "stepAhead": 3,
+            "targetTime": "2012-06-19T07:45:00",
+            "predictedMph": 35.510475158691406
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 4,
+            "targetTime": "2012-06-19T07:50:00",
+            "predictedMph": 22.492353439331055
+          },
+          {
+            "sensorId": 0,
+            "stepAhead": 4,
+            "targetTime": "2012-06-19T07:50:00",
+            "predictedMph": 35.31636428833008
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 5,
+            "targetTime": "2012-06-19T07:55:00",
+            "predictedMph": 22.56101417541504
+          },
+          {
+            "sensorId": 0,
+            "stepAhead": 5,
+            "targetTime": "2012-06-19T07:55:00",
+            "predictedMph": 35.294036865234375
+          },
+          {
+            "sensorId": 126,
+            "stepAhead": 6,
+            "targetTime": "2012-06-19T08:00:00",
+            "predictedMph": 22.611896514892578
+          },
+          {
+            "sensorId": 0,
+            "stepAhead": 6,
+            "targetTime": "2012-06-19T08:00:00",
+            "predictedMph": 35.01808166503906
+          }
+        ],
+        "alerts": [
+          {
+            "sensorId": 126,
+            "expectedAt": "2012-06-19T07:35:00",
+            "predictedMph": 22.181245803833008
+          },
+          {
+            "sensorId": 0,
+            "expectedAt": "2012-06-19T07:35:00",
+            "predictedMph": 36.0997314453125
+          }
+        ]
+      },
+      "roundTripMs": 13.1557920249179,
+      "evaluation": {
+        "mae": 6.376104545593262,
+        "rmse": 7.523289256256725,
+        "observedCount": 12
+      }
+    }
+  ]
+}

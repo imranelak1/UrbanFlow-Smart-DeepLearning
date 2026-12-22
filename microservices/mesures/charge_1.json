@@ -1,0 +1,173 @@
+{
+  "warmupSeconds": 2.0,
+  "measuredSeconds": 10.0,
+  "forecast": [
+    {
+      "clients": 1,
+      "requests": 1438,
+      "failures": 0,
+      "perSecond": 143.8,
+      "p50": 5.75,
+      "p95": 13.5,
+      "p99": 21.22,
+      "eventP50": 57.16,
+      "eventP95": 101.45
+    },
+    {
+      "clients": 2,
+      "requests": 2556,
+      "failures": 0,
+      "perSecond": 255.6,
+      "p50": 6.96,
+      "p95": 12.68,
+      "p99": 21.42,
+      "eventP50": 62.29,
+      "eventP95": 103.44
+    },
+    {
+      "clients": 4,
+      "requests": 3379,
+      "failures": 0,
+      "perSecond": 337.9,
+      "p50": 10.16,
+      "p95": 21.42,
+      "p99": 34.19,
+      "eventP50": 74.69,
+      "eventP95": 112.59
+    },
+    {
+      "clients": 8,
+      "requests": 3355,
+      "failures": 0,
+      "perSecond": 335.5,
+      "p50": 19.72,
+      "p95": 42.63,
+      "p99": 117.33,
+      "eventP50": 70.91,
+      "eventP95": 109.5
+    },
+    {
+      "clients": 16,
+      "requests": 3319,
+      "failures": 0,
+      "perSecond": 331.9,
+      "p50": 42.4,
+      "p95": 86.8,
+      "p99": 152.49,
+      "eventP50": 82.83,
+      "eventP95": 119.95
+    },
+    {
+      "clients": 32,
+      "requests": 2268,
+      "failures": 0,
+      "perSecond": 226.8,
+      "p50": 89.86,
+      "p95": 503.37,
+      "p99": 920.61,
+      "eventP50": 101.91,
+      "eventP95": 620.15
+    }
+  ],
+  "commute": [
+    {
+      "clients": 1,
+      "requests": 841,
+      "failures": 0,
+      "perSecond": 84.1,
+      "p50": 10.48,
+      "p95": 19.41,
+      "p99": 33.81
+    },
+    {
+      "clients": 2,
+      "requests": 1537,
+      "failures": 0,
+      "perSecond": 153.7,
+      "p50": 10.07,
+      "p95": 25.04,
+      "p99": 46.9
+    },
+    {
+      "clients": 4,
+      "requests": 1508,
+      "failures": 0,
+      "perSecond": 150.8,
+      "p50": 20.53,
+      "p95": 58.09,
+      "p99": 106.63
+    },
+    {
+      "clients": 8,
+      "requests": 2238,
+      "failures": 0,
+      "perSecond": 223.8,
+      "p50": 33.3,
+      "p95": 56.41,
+      "p99": 81.21
+    },
+    {
+      "clients": 16,
+      "requests": 2390,
+      "failures": 0,
+      "perSecond": 239.0,
+      "p50": 64.69,
+      "p95": 100.55,
+      "p99": 125.55
+    },
+    {
+      "clients": 32,
+      "requests": 2386,
+      "failures": 0,
+      "perSecond": 238.6,
+      "p50": 132.72,
+      "p95": 203.81,
+      "p99": 240.8
+    }
+  ],
+  "containersAt8Clients": [
+    {
+      "clients": 8,
+      "requests": 4105,
+      "failures": 0,
+      "perSecond": 410.5,
+      "p50": 17.53,
+      "p95": 31.76,
+      "p99": 48.93
+    },
+    {
+      "api-gateway": {
+        "cpu": "46.20%",
+        "memory": "279.2MiB"
+      },
+      "traffic-forecast-service": {
+        "cpu": "61.51%",
+        "memory": "548.8MiB"
+      },
+      "road-network-service": {
+        "cpu": "12.50%",
+        "memory": "243.3MiB"
+      },
+      "traffic-data-service": {
+        "cpu": "21.44%",
+        "memory": "273.3MiB"
+      },
+      "alert-service": {
+        "cpu": "14.48%",
+        "memory": "252MiB"
+      },
+      "rabbitmq": {
+        "cpu": "18.54%",
+        "memory": "94.08MiB"
+      },
+      "ai-inference": {
+        "cpu": "155.58%",
+        "memory": "320.1MiB"
+      },
+      "postgres": {
+        "cpu": "39.57%",
+        "memory": "209.4MiB"
+      }
+    }
+  ]
+}

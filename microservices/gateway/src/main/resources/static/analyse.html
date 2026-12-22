@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UrbanFlow Smart · Prévisions de trafic</title>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><svg viewBox="0 0 40 40" width="34" height="34" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#a4f2da"/><path d="M8 29C20 29 15 11 26 11h6M8 20h4M20 29c6-2 5-10 12-10" fill="none" stroke="#092c38" stroke-width="3.6" stroke-linecap="round"/><circle cx="31" cy="28" r="3.3" fill="#166d64"/></svg>UrbanFlow <span>Smart</span></div>
+<nav><a href="/">← Trajets</a><button id="live" aria-current="page">Prévision</button><button id="past">Historique</button></nav>
+<div id="status" role="status">Connexion…</div>
+</div></header>
+<main class="wrap">
+<div class="title"><div><small>LOS ANGELES &nbsp; / &nbsp; DISTRICT 7</small><h1 id="title">Prévision du trafic</h1></div><div class="date">Mardi 19 juin 2012 &nbsp; · &nbsp; Heure locale</div></div>
+<p id="message" role="alert" hidden></p>
+<section id="work">
+<form id="controls">
+<label>Capteur<select id="sensor" name="sensor"></select></label>
+<label>Heure de départ<select id="time"></select></label>
+<label>Modèle<select id="model"></select></label>
+<label>Horizon<select id="horizon"><option value="3">15 min</option><option value="6">30 min</option><option value="12" selected>60 min</option></select></label>
+<button type="submit" id="launch" disabled>Prévoir <span>→</span></button>
+</form>
+<div class="grid">
+<article class="map"><div class="row"><h2>Réseau routier</h2><span>26 capteurs</span></div>
+<div id="graph"></div>
+<div id="locator"></div>
+</article>
+<article id="result">
+<div class="row"><h2>Vitesse du trafic</h2><div class="legend"><span>Observée</span> <span>Prévue</span></div></div>
+<div id="chart">Choisissez un capteur pour lancer une prévision.</div>
+<div id="metrics" aria-live="polite"></div>
+</article></div>
+<div class="summary"><div id="notice"></div><div id="version"></div></div>
+<details><summary>Consulter les mesures à chaque échéance</summary><div id="values"></div></details>
+</section>
+<section id="history" hidden><p>Les 50 dernières prévisions archivées. Sélectionnez une ligne pour consulter les résultats sauvegardés.</p><div id="records"></div>
+<h2 class="list">Alertes de congestion</h2><p>Premier passage prévu sous 40 mph, par prévision et par capteur. Le service d’alertes les reçoit par RabbitMQ.</p><div id="alerts"></div></section>
+<footer>UrbanFlow Smart &nbsp; / &nbsp; EMSI Marrakech · G2 <span>Simulation historique · PeMSD7-M · Vitesses en mph</span></footer>
+</main>
+</body>
+</html>

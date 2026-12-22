@@ -1,0 +1,212 @@
+%% 
+%% Copyright 2026 Elsevier Ltd
+%% 
+%% This file is part of the 'Elsarticle Bundle'.
+%% ---------------------------------------------
+%% 
+%% It may be distributed under the conditions of the LaTeX Project Public
+%% License, either version 1.2 of this license or (at your option) any
+%% later version.  The latest version of this license is in
+%%    http://www.latex-project.org/lppl.txt
+%% and version 1.2 or later is part of all distributions of LaTeX
+%% version 1999/12/01 or later.
+%% 
+%% The list of all files belonging to the 'Elsarticle Bundle' is
+%% given in the file `manifest.txt'.
+%% 
+
+%% Template article for Elsevier's document class `elsarticle'
+%% with numbered style bibliographic references
+%% SP 2008/03/01
+
+\documentclass[preprint,12pt, a4paper]{elsarticle}
+% Adaptation pédagogique en français pour le projet UrbanFlow Smart, EMSI.
+% Compiler ce fichier dans le dossier qui contient figures/.
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{graphicx,amssymb,xcolor,tabularx,booktabs,hyperref}
+\journal{SoftwareX}
+\abstracttitle{Résumé}
+\keywordtitle{Mots-clés}
+\keywordtitlesep{\enspace}
+\definecolor{petrole}{HTML}{086E66}
+\definecolor{encre}{HTML}{133642}
+\definecolor{gris}{HTML}{486270}
+\hypersetup{colorlinks=true,linkcolor=petrole,urlcolor=petrole,citecolor=petrole,
+  pdftitle={UrbanFlow Smart — Prévision du trafic par microservices},
+  pdfauthor={Imrane Lakniti, Soufiane Fijaoui, Aymen El-Byazi}}
+\setlength{\textwidth}{160mm}
+\setlength{\textheight}{245mm}
+\setlength{\oddsidemargin}{-0.4mm}
+\setlength{\evensidemargin}{-0.4mm}
+\setlength{\topmargin}{-15mm}
+\setlength{\headheight}{14pt}
+\setlength{\headsep}{14pt}
+\setlength{\footskip}{27pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\arraystretch}{1.18}
+\makeatletter
+\def\ps@urban{%
+  \def\@oddhead{\footnotesize\sffamily\color{petrole}\textbf{URBANFLOW SMART}\hfil
+    \color{gris}Systèmes distribués \quad / \quad EMSI Marrakech}%
+  \let\@evenhead\@oddhead
+  \def\@oddfoot{\footnotesize\sffamily\color{gris}SAI-7 \enspace\textperiodcentered\enspace
+  Groupe 2\hfil Version pédagogique 1.0.0\hfil\color{petrole}\textbf{\thepage}}%
+  \let\@evenfoot\@oddfoot}
+\let\ps@pprintTitle\ps@urban
+\renewcommand{\section}{\@startsection{section}{1}{0pt}{-11pt}{5pt}{\color{encre}\large\bfseries}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{0pt}{-8pt}{3pt}{\color{petrole}\normalsize\bfseries}}
+\newcommand{\visuel}[4]{%
+  \par\smallskip\noindent\begin{minipage}{\linewidth}\centering
+  \includegraphics[width=#1]{figures/#2}\par\vspace{3pt}
+  \refstepcounter{figure}\label{#3}%
+  \begin{minipage}{.99\linewidth}\small\raggedright
+  {\sffamily\bfseries\color{petrole}Figure \thefigure.}~#4
+  \end{minipage}\end{minipage}\par}
+\makeatother
+\newcommand{\legende}[1]{\refstepcounter{table}\par
+  {\small\sffamily\bfseries\color{petrole}Tableau \thetable.}\enspace{\small #1}\par\nobreak}
+\newcommand{\champ}[1]{{\small\ttfamily #1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\begin{document}
+\pagestyle{urban}
+\hypersetup{linkcolor=petrole,urlcolor=petrole,citecolor=petrole}
+\raggedbottom
+\begin{frontmatter}
+\title{\color{encre}\textbf{UrbanFlow Smart}\\Prévision de la vitesse du trafic par microservices\\avec Spring Boot et FastAPI}
+\author{Imrane Lakniti}
+\author{Soufiane Fijaoui}
+\author{Aymen El-Byazi}
+\address{École Marocaine des Sciences de l'Ingénieur, Marrakech, Maroc}
+\begin{abstract}
+UrbanFlow Smart permet de rejouer une journée de trafic, de prévoir la vitesse sur un corridor et de confronter chaque prévision aux observations. Trois services Spring Boot gèrent le réseau routier, les mesures et les prévisions. Un service FastAPI exécute trois modèles PyTorch déjà entraînés. Sur les 265 fenêtres complètes du 19 juin 2012 à Los Angeles, la racine de l'erreur quadratique moyenne (RMSE) atteint 6,71~mph pour le GCN-LSTM et 7,83~mph pour la persistance. L'arrêt contrôlé du service d'inférence bloque les nouvelles prévisions et laisse les archives accessibles. Docker Compose reproduit le scénario sur un poste local.
+\end{abstract}
+\begin{keyword}
+Prévision du trafic \sep Microservices \sep Graphes \sep Inférence \sep PeMSD7-M
+\end{keyword}
+\end{frontmatter}
+\section*{Métadonnées du logiciel}
+\legende{Version du code et conditions d'exécution du projet de cours.}
+{\small
+\begin{tabularx}{\linewidth}{@{}l P{46mm} Y@{}}
+\toprule
+\textbf{Nº} & \textbf{Champ} & \textbf{UrbanFlow Smart}\\
+\midrule
+C1 & Version du code & 1.0.0, édition pédagogique du groupe 2.\\
+C2 & Dépôt GitHub permanent & Distribution sous forme d'archive locale. Aucun dépôt public associé à cette version.\\
+C3 & Licence du logiciel & Les auteurs n'ont pas indiqué de licence de diffusion.\\
+C4 & Gestion de versions & Copie locale sans historique Git fourni.\\
+C5 & Langages et services & Java 17, Spring Boot 3.4.3, Spring Cloud Gateway MVC, Python 3.12, FastAPI, PyTorch, JavaScript et PostgreSQL 16.\\
+C6 & Environnement requis & Docker avec Compose v2 et un navigateur. Maven et les bibliothèques Python sont installés dans les images. Calcul sur processeur.\\
+C7 & Manuel et documentation & \champ{README.md} et \champ{COURS-ET-TP.md} dans l'archive. Les tests et mesures sont fournis avec le code.\\
+C8 & Courriel de support & Aucune adresse de support désignée.\\
+\bottomrule
+\end{tabularx}}
+\clearpage
+\section{Motivation et importance}
+À 7~h~30, une station mesure 25,6~miles par heure (mph). La circulation va-t-elle se fluidifier dans l'heure qui suit\,? Pour répondre, un opérateur doit pouvoir choisir une station, connaître l'heure des dernières mesures et retrouver plus tard la prévision initiale. Une courbe produite dans un carnet d'entraînement ne conserve pas à elle seule cette chaîne d'informations.
+
+Les travaux sur les réseaux de graphes exploitent les relations spatiales entre capteurs et l'évolution temporelle des vitesses~\cite{yu,keras}. Ici, le problème logiciel consiste à maintenir cette correspondance quand le graphe, les séries temporelles et le modèle relèvent de services différents. Inverser deux colonnes conserve les dimensions d'une matrice tout en attribuant les vitesses aux mauvaises stations.
+
+\section{Description du logiciel}
+\subsection{Architecture et responsabilité des services}
+Le découpage suit les fonctions du domaine~\cite{lewis}. La passerelle sert l'interface et route les appels HTTP. Le service de prévision orchestre le calcul. Les trois services métier possèdent chacun un rôle et un schéma dans la même instance PostgreSQL. Ils consultent les données des autres services par leur API.
+
+\visuel{.84\linewidth}{architecture.pdf}{fig:arch}{L'architecture locale comprend cinq processus applicatifs et PostgreSQL. Seule la passerelle publie un port sur la machine hôte. Les fichiers de poids sont montés en lecture seule dans le conteneur d'inférence.}
+\clearpage
+\subsection{Contrat de prévision et contrôle des données}
+La requête fixe le graphe, les capteurs, le modèle, l'instant de départ et le nombre d'échéances. Le catalogue fournit la version et l'ordre attendu des 26 capteurs. Le service de prévision vérifie cet ordre dans la matrice d'adjacence et dans la fenêtre des 12 derniers relevés. Une fenêtre incomplète entraîne une réponse HTTP~409.
+
+FastAPI vérifie les dimensions et les vitesses. Pour les modèles de graphe, il compare aussi la matrice normalisée à celle de l'entraînement. PyTorch standardise les entrées, exécute le modèle et restitue les vitesses en mph. Le service Java archive la réponse avec un identifiant unique, la version, les heures cibles et la durée d'inférence.
+
+Le LSTM partagé traite séparément la série de chaque station avec les mêmes poids. Le GCN-LSTM y ajoute l'information des stations voisines. Sa variante à porte apprend à moduler cet apport en fonction du trafic local et de son évolution.
+
+\visuel{.84\linewidth}{sequence.pdf}{fig:seq}{Deux échanges distincts passent par la même passerelle. Le premier crée la prévision. Le second relit les valeurs archivées et les associe aux observations par capteur et par heure cible, sans relancer le modèle.}
+\clearpage
+\section{Exemple illustratif}
+\subsection{Prévision à 60 minutes sur l'autoroute I-10}
+La démonstration utilise un extrait de PeMSD7-M~\cite{data} du mardi 19 juin 2012, à Los Angeles. Le corridor compte 26 capteurs et 75 liens pondérés d'après les distances routières. Pour cette journée, 288 créneaux espacés de cinq minutes fournissent 7\,488 mesures. La station PeMS~718335 porte l'identifiant source~126. Elle occupe la position~15 dans le corridor, en numérotant à partir de zéro.
+
+L'opérateur sélectionne le GCN-LSTM et demande douze échéances à 7~h~30. L'historique va de 6~h~35 à 7~h~30, bornes incluses. Les mesures suivantes ne servent qu'à l'évaluation. La figure~\ref{fig:ui} montre le résultat obtenu dans le navigateur.
+
+\visuel{\linewidth}{interface.png}{fig:ui}{Le point jaune désigne la station choisie. La courbe bleue montre les mesures observées et les tirets verts indiquent les prévisions. La ligne horizontale orange matérialise le seuil de 40~mph.}
+
+\smallskip\legende{Trois échéances de la prévision \champ{distance-0} pour la station 718335.}
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrrr@{}}
+\toprule
+\textbf{Heure locale} & \textbf{Horizon} & \textbf{Prévue (mph)} & \textbf{Observée (mph)} & \textbf{Écart absolu}\\
+\midrule
+7~h~35 & 5 min & 22,18 & 24,30 & 2,12 \\
+8~h~00 & 30 min & 22,61 & 18,90 & 3,71 \\
+8~h~30 & 60 min & 24,03 & 18,50 & 5,53 \\
+\bottomrule
+\end{tabularx}}
+
+La première vitesse prévue sous 40~mph déclenche une alerte à 7~h~35. La vitesse observée était déjà de 25,6~mph à 7~h~30. Cette alerte indique la poursuite probable du ralentissement. Elle ne permet pas d'en dater le début.
+\clearpage
+\subsection{Du capteur isolé à la journée entière}
+Pour chaque couple capteur--échéance, on note $e_i$ la vitesse prédite moins la vitesse observée. Sur $n$ couples appariés, l'erreur absolue moyenne est $\mathrm{MAE}=\sum_i |e_i|/n$ et la racine de l'erreur quadratique moyenne est $\mathrm{RMSE}=\sqrt{\sum_i e_i^2/n}$. La seconde donne plus de poids aux grands écarts.
+
+À la station 718335, pour le départ de 7~h~30, le LSTM partagé obtient une RMSE de 1,473~mph sur les douze échéances, contre 3,429~mph pour le GCN-LSTM. Pour vérifier si ce classement se retrouve ailleurs, le script \champ{evaluate\_day.py} interroge la passerelle toutes les cinq minutes de temps simulé, de 0~h~55 à 22~h~55. Il évalue chaque méthode sur les mêmes $265 \times 26 \times 12 = 82\,680$ valeurs. La persistance reconduit la dernière mesure connue à chaque échéance.
+
+\legende{Erreurs en mph sur la journée. Les deux premières colonnes numériques regroupent toutes les échéances. Les trois dernières donnent la RMSE à horizon fixe.}
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrrrr@{}}
+\toprule
+\textbf{Méthode} & \textbf{MAE} & \textbf{RMSE} & \textbf{+5 min} & \textbf{+30 min} & \textbf{+60 min}\\
+\midrule
+Persistance & 3,984 & 7,835 & 2,383 & 7,458 & 10,958\\
+LSTM partagé & 4,042 & 7,028 & 2,344 & 6,839 & 9,533\\
+GCN-LSTM & \textbf{3,973} & \textbf{6,713} & \textbf{2,309} & \textbf{6,610} & \textbf{9,001}\\
+GCN-LSTM à porte & 4,281 & 7,498 & 2,832 & 7,220 & 10,261\\
+\bottomrule
+\end{tabularx}}
+
+Sur cette journée, le GCN-LSTM réduit la RMSE de 14,3\,\% par rapport à la persistance. La MAE diminue de seulement 0,011~mph. À cinq minutes, les deux méthodes n'ont que 0,074~mph de différence en RMSE. À une heure, cet écart atteint 1,957~mph. Les fenêtres se chevauchent et les résultats portent sur une seule date. Ils ne suffisent pas pour généraliser ce classement à une autre période.
+
+\subsection{Latence et disponibilité}
+Le test local a été exécuté sous Docker sur un Mac à processeur Apple M4. Après dix requêtes d'échauffement, le client envoie cent requêtes successives au GCN-LSTM pour la station 718335. Chaque requête utilise les 26 capteurs en entrée et restitue douze vitesses. Le 95\textsuperscript{e} percentile correspond à la 95\textsuperscript{e} durée après tri.
+
+\legende{Temps mesurés en millisecondes, sans requêtes concurrentes.}
+{\small
+\begin{tabularx}{\linewidth}{@{}Yrrr@{}}
+\toprule
+\textbf{Périmètre chronométré} & \textbf{Médiane} & \textbf{95\textsuperscript{e} percentile} & \textbf{Maximum}\\
+\midrule
+Calcul PyTorch et normalisation & 0,61 & 1,55 & 3,14\\
+Aller-retour HTTP avec archivage & 17,76 & 33,72 & 78,50\\
+\bottomrule
+\end{tabularx}}
+
+Les deux durées restent respectivement sous les objectifs locaux de 50 et 500~ms du rapport de conception~\cite{design}. Quand le service IA est arrêté, une création renvoie HTTP~503 et la liste des archives reste inchangée. Une prévision existante reste lisible (HTTP~200). Après redémarrage, la création réussit à nouveau (HTTP~201).
+\clearpage
+\section{Impact}
+UrbanFlow Smart fournit un cas pratique pour enseigner le découpage par responsabilité. Les étudiants peuvent suivre une requête entre Java et Python, comparer deux modèles sur les mêmes observations puis couper l'inférence pour observer quelle fonction reste disponible. La lecture d'une archive exige PostgreSQL et le service de prévision. Le calcul de ses erreurs exige en plus le service des observations.
+
+Le choix d'appels REST synchrones permet d'afficher directement le résultat. Il oblige aussi le client à attendre les dépendances du calcul. Un traitement asynchrone serait utile pour diffuser les alertes à plusieurs abonnés ou traiter des lots en arrière-plan. Le prototype se limite à un usage local sans authentification. Aucune mesure sous charge simultanée ni étude d'usage en exploitation n'a été réalisée.
+
+Les modèles servis sont trois jeux de poids individuels. La variante à porte provient d'un entraînement pilote, les deux autres d'un entraînement sur toutes les fenêtres d'apprentissage du corridor. Le comparatif porte donc sur les versions livrées. L'ensemble enrichi de variables calendaires étudié séparément dans l'article de modélisation du groupe~\cite{ml} reste hors de ce déploiement.
+
+\section{Conclusions}
+Le projet relie chaque prévision à une station, à une version du modèle et à une heure cible. Le cas de 7~h~30 montre pourquoi le résultat sur une station mérite d'être confronté à la journée entière. Pour évaluer une alerte de début de congestion, il faudrait aussi distinguer les passages de fluide à congestionné des ralentissements déjà en cours et vérifier ces transitions sur plusieurs journées.
+
+\section*{Remerciements}
+Les auteurs remercient les enseignants du projet, les professeurs M.~Lachgar et Oudghiri, pour leur encadrement à l'EMSI Marrakech.
+
+{\footnotesize
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{yu} B.~Yu, H.~Yin, Z.~Zhu. \href{https://doi.org/10.24963/ijcai.2018/505}{Spatio-Temporal Graph Convolutional Networks: A Deep Learning Framework for Traffic Forecasting}. IJCAI, 2018, p.~3634--3640.
+\bibitem{keras} A.~Khodadadi. \href{https://keras.io/examples/timeseries/timeseries_traffic_forecasting/}{Traffic forecasting using graph neural networks and LSTM}. Keras, 2021.
+\bibitem{lewis} J.~Lewis, M.~Fowler. \href{https://martinfowler.com/articles/microservices.html}{Microservices}. 25 mars 2014.
+\bibitem{data} Caltrans PeMS. \href{https://github.com/VeritasYin/STGCN_IJCAI-18/tree/4ab75ab69af354d6a0ab86aefa082d389b187127/dataset}{PeMSD7-M, données et métadonnées des stations}. Dépôt STGCN, révision \texttt{4ab75ab}.
+\bibitem{design} I.~Lakniti, S.~Fijaoui, A.~El-Byazi. \emph{UrbanFlow Smart. Prévision du trafic par réseau de graphes}. Rapport de conception et diagrammes UML, EMSI Marrakech, 2026--2027.
+\bibitem{ml} I.~Lakniti, S.~Fijaoui, A.~El-Byazi. \emph{UrbanFlow Smart: graph-based traffic speed forecasting}. Article de modélisation révisé. Groupe SAI-7 G2, EMSI Marrakech, 2026.
+\end{thebibliography}}
+\section*{Version exécutable du logiciel}
+Dans le dossier du projet, lancer \champ{sh start.sh}. Une fois les services prêts, ouvrir \href{http://127.0.0.1:8080}{\champ{http://127.0.0.1:8080}}. La commande \champ{python3 tests/verify.py} vérifie la démo. Les données et les poids nécessaires sont inclus dans l'archive.
+\end{document}

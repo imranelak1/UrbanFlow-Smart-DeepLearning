@@ -1,0 +1,11 @@
+\getenv n NETWORK_PASSWORD
+\getenv t TRAFFIC_PASSWORD
+\getenv f FORECAST_PASSWORD
+CREATE ROLE road_app LOGIN PASSWORD :'n';
+CREATE ROLE traffic_app LOGIN PASSWORD :'t';
+CREATE ROLE forecast_app LOGIN PASSWORD :'f';
+REVOKE CREATE ON SCHEMA public FROM PUBLIC;
+CREATE SCHEMA network AUTHORIZATION road_app;
+CREATE SCHEMA traffic AUTHORIZATION traffic_app;
+CREATE SCHEMA forecast AUTHORIZATION forecast_app;
+GRANT CREATE ON DATABASE urbanflow TO road_app, traffic_app, forecast_app;

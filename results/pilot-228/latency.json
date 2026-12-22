@@ -1,0 +1,326 @@
+{
+  "metadata": {
+    "results_path": "results/pilot-228/results.json",
+    "cpu": "Apple M4",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "torch": "2.7.1",
+    "threads": 4,
+    "interop_threads": 1,
+    "batch_size": 1,
+    "history_steps": 12,
+    "warmup": 30,
+    "repetitions": 200,
+    "timed_scope": "CPU model forward on a preallocated standardized float32 window",
+    "window": "equally spaced values from -1 to 1"
+  },
+  "models": {
+    "shared": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/shared-0.pt",
+            "sha256": "796deda46711051a25d026e1bf1246a818cccc814537af436a0e5fc48a9e2bad"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.793354,
+          "p95_ms": 0.9153520499999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/shared-1.pt",
+            "sha256": "e2ee7dc9933d924db7ced6e9eaca1d0eae007392490a3f904a4d70c4f7e7699b"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.794792,
+          "p95_ms": 0.8518024,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/shared-2.pt",
+            "sha256": "36e0c9e310fb8763de3777638ff7f8461bd507cfb772ac16d06a8568310c7bd1"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.802542,
+          "p95_ms": 0.9879482499999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.796896,
+        "sd_seed_median_ms": 0.004942160256406074,
+        "mean_seed_p95_ms": 0.9183675666666665,
+        "sd_seed_p95_ms": 0.06812299996059207
+      }
+    },
+    "distance": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/distance-0.pt",
+            "sha256": "6b261e752013d63f00cdc78e50310a62073c1db7d12c6724523c8fe661562327"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8727295,
+          "p95_ms": 0.9697062499999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/distance-1.pt",
+            "sha256": "86642f6a61bcb1e908ccd476028af0987cc98464c8a21ba1155dc7929ee28138"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8657710000000001,
+          "p95_ms": 0.9444566,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/distance-2.pt",
+            "sha256": "272b9d140c19ddd099f26b80172ed515395d57689cc70002032a7df1b1545584"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8692500000000001,
+          "p95_ms": 0.9417645499999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.8692501666666668,
+        "sd_seed_median_ms": 0.0034792500029939295,
+        "mean_seed_p95_ms": 0.9519757999999999,
+        "sd_seed_p95_ms": 0.015413903665278852
+      }
+    },
+    "random_0": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_0-0.pt",
+            "sha256": "632a3ea93577e735c751c3c979264518984206142ced717359f39727799c293b"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.869,
+          "p95_ms": 1.0338934499999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_0-1.pt",
+            "sha256": "8047c1c80281376d43d673f4848b2a77817b44373d71982848e51c3b77c83165"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8652709999999999,
+          "p95_ms": 0.9425869,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_0-2.pt",
+            "sha256": "b018fd6910ca97680ca4df754d011cc1c4229af9d0401fa408ee02769d6fbbb4"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8741665000000001,
+          "p95_ms": 1.1268065499999995,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.8694791666666667,
+        "sd_seed_median_ms": 0.004467066216582655,
+        "mean_seed_p95_ms": 1.0344289666666664,
+        "sd_seed_p95_ms": 0.09211099253132489
+      }
+    },
+    "random_1": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_1-0.pt",
+            "sha256": "2ec6e6111e0f7281108c4066887818362036b593e14462d38ab33894faaf6b4e"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.864042,
+          "p95_ms": 0.91221635,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_1-1.pt",
+            "sha256": "505b4a1f09dba1dd1a54a240ca4fef8d9b182946237dfbf65a7d329f45387b81"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.863771,
+          "p95_ms": 0.9039851,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_1-2.pt",
+            "sha256": "57d23fc827cd9e488606b661188b3d86388e18f7eefe61d93f7fdc50bf0bf677"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.879812,
+          "p95_ms": 1.1421062499999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.8692083333333334,
+        "sd_seed_median_ms": 0.009184044334242627,
+        "mean_seed_p95_ms": 0.9861025666666666,
+        "sd_seed_p95_ms": 0.13516582511609884
+      }
+    },
+    "random_2": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_2-0.pt",
+            "sha256": "ec33ac32a83dd26a6541dfa9d3aeb72f4f6af97cf9503d9a6ede880b7f1faf90"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8655205,
+          "p95_ms": 0.9223201999999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_2-1.pt",
+            "sha256": "e6c13bf67f168aca64e68eec8b8d16be12a4553c5a9fbfd5684e0d3824443dce"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8620415,
+          "p95_ms": 0.9026101,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_2-2.pt",
+            "sha256": "5e874e49c9da4cdfc3de553baa9297d74e98b8dc326e66f0e009a0bcb7d34e98"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8583125,
+          "p95_ms": 0.91025835,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.8619581666666667,
+        "sd_seed_median_ms": 0.0036047225043452794,
+        "mean_seed_p95_ms": 0.91172955,
+        "sd_seed_p95_ms": 0.00993706861113978
+      }
+    },
+    "random_3": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_3-0.pt",
+            "sha256": "bfebf47daff8c85bd299d46199419cf5592d055389f1f102773fcc242bb8309c"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8626245,
+          "p95_ms": 0.912658,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_3-1.pt",
+            "sha256": "c5f5a38dfa63ff6588b488d7c9100c3bd8589bde7d5cca45a9c2a2417d1813a5"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8624585,
+          "p95_ms": 0.9263853999999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_3-2.pt",
+            "sha256": "9b76b41df08fa683d1f6bdd54dbb209521256d2443073b128e4e1688d6df5c6d"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8526039999999999,
+          "p95_ms": 0.8947086499999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.859229,
+        "sd_seed_median_ms": 0.005738018625797641,
+        "mean_seed_p95_ms": 0.9112506833333333,
+        "sd_seed_p95_ms": 0.01588519838688941
+      }
+    },
+    "random_4": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_4-0.pt",
+            "sha256": "12816019592511da8a6f23419571059ca545fa22f6d7cf32973705577d364333"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.8645830000000001,
+          "p95_ms": 0.9612499999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_4-1.pt",
+            "sha256": "ac0a1d4aaf24a27125c265750d4157ef4e8d485ec58df020339fbb66b9c20fa8"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.86425,
+          "p95_ms": 0.9245104,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_4-2.pt",
+            "sha256": "1bc4113b5a0920ae1f4cea5978e59cb11fe61e207a53352203c037ee745bbf24"
+          },
+          "sensor_count": 228,
+          "median_ms": 0.863875,
+          "p95_ms": 0.9138836499999998,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.864236,
+        "sd_seed_median_ms": 0.0003542075662659583,
+        "mean_seed_p95_ms": 0.9332146833333331,
+        "sd_seed_p95_ms": 0.024853896864291306
+      }
+    }
+  }
+}

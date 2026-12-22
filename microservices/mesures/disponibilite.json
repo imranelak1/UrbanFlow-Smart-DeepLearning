@@ -1,0 +1,25 @@
+{
+  "request": {
+    "graphId": 1,
+    "sensorIds": [
+      126
+    ],
+    "horizonSteps": 12,
+    "model": "gcn_lstm",
+    "issuedAt": "2012-06-19T07:30:00"
+  },
+  "before": {
+    "POST": 201,
+    "id": "60db4c38-5e5f-4fc3-ae00-d094232fb0fe"
+  },
+  "withoutInference": {
+    "POST": 503,
+    "GET_previous": 200,
+    "same_recent_list": true,
+    "same_forecast": true
+  },
+  "afterRestart": {
+    "POST": 201,
+    "id": "7fc27a9d-6dca-43ad-9b0b-fc0b57273985"
+  }
+}

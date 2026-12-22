@@ -1,0 +1,23 @@
+{
+  "sites": 51,
+  "mean": 29.26923076923077,
+  "std": 6.156845422952421,
+  "periods": [
+    {
+      "period": "morning",
+      "count": 7,
+      "mean": 26.4
+    },
+    {
+      "period": "midday",
+      "count": 10,
+      "mean": 30.46
+    },
+    {
+      "period": "afternoon",
+      "count": 9,
+      "mean": 30.18
+    }
+  ],
+  "doi": "10.17632/ydxdfm547d.1"
+}

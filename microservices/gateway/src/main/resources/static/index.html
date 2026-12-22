@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr" data-type="software">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UrbanFlow Smart · Itinéraires</title>
+  <meta name="description" content="Comparez la durée et l’heure d’arrivée de vos trajets à Los Angeles ou explorez la simulation expérimentale de Marrakech.">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="page-type" content="software">
+  <meta name="site-kind" content="software">
+  <link rel="icon" href="marque.svg">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="commute.css">
+  <script type="module" src="commute.js"></script>
+</head>
+<body>
+<a href="#planner" class="skip">Aller au trajet</a>
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="swap" viewBox="0 0 24 24"><path d="M7 20V4m-4 4 4-4 4 4M17 4v16m-4-4 4 4 4-4"/></symbol>
+  <symbol id="map" viewBox="0 0 24 24"><path d="m3 5 6-2 6 2 6-2v16l-6 2-6-2-6 2zM9 3v16m6-14v16"/></symbol>
+  <symbol id="bookmark" viewBox="0 0 24 24"><path d="M5 5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16l-7-4.5L5 21z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="analyse" viewBox="0 0 24 24"><path d="M3 3v18h18M8 16v-5m5 5V5m5 11V9"/></symbol>
+  <symbol id="x" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 1.8"/></symbol>
+  <symbol id="replay-icon" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 1.8"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+  <symbol id="edit" viewBox="0 0 24 24"><path d="m4 16-1 5 5-1L21 7l-4-4zM14 6l4 4"/></symbol>
+  <symbol id="car" viewBox="0 0 24 24"><path d="m4 11 2-6h12l2 6M4 11h16l1 3v4H3v-4zm1 7v2m14-2v2M2 9h2m16 0h2M6 14.5h2m8 0h2"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="minus" viewBox="0 0 24 24"><path d="M4 12h16"/></symbol>
+  <symbol id="locate" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+  <symbol id="play" viewBox="0 0 24 24"><path fill="currentColor" d="m6 4 13 8-13 8z"/></symbol>
+  <symbol id="pause" viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></symbol>
+  <symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+  <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+  <symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.2"/></symbol>
+  <symbol id="trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+</svg>
+<header>
+  <div class="brand"><img src="marque.svg" alt="" width="37" height="37">UrbanFlow</div>
+  <nav aria-label="Navigation principale">
+    <a href="#planner" aria-current="page"><svg><use href="#map"/></svg>Explorer</a>
+    <button id="favorites" aria-label="Favoris" title="Favoris" aria-haspopup="dialog"><svg><use href="#bookmark"/></svg>Favoris<span id="notice" hidden></span></button>
+  </nav>
+  <button id="cities" aria-haspopup="dialog"><svg><use href="#pin"/></svg><span id="city-name">Los Angeles</span><svg class="chevron"><use href="#down"/></svg></button>
+  <a class="analysis" href="analyse.html" aria-label="Espace analyse" title="Espace analyse"><svg><use href="#analyse"/></svg><span>Analyse</span></a>
+</header>
+<main>
+  <section id="planner" tabindex="-1" class="panel floating" aria-labelledby="plan-title" data-enter>
+    <div class="line title">
+      <h1 id="plan-title">Où allez-vous ?</h1>
+      <button id="clear" class="text-btn" hidden>Effacer</button>
+    </div>
+    <div id="trip">
+      <div class="locations">
+        <div class="place">
+          <label for="origin">Départ</label>
+          <input id="origin" type="text" role="combobox" aria-controls="matches" aria-expanded="false" aria-autocomplete="list" placeholder="Lieu ou rue de départ" autocomplete="off" spellcheck="false" disabled>
+        </div>
+        <div class="place">
+          <label for="destination">Arrivée</label>
+          <input id="destination" type="text" role="combobox" aria-controls="matches" aria-expanded="false" aria-autocomplete="list" placeholder="Votre destination" autocomplete="off" spellcheck="false" disabled>
+        </div>
+      </div>
+      <button id="reverse" aria-label="Inverser le départ et l’arrivée" title="Inverser le départ et l’arrivée" disabled><svg><use href="#swap"/></svg></button>
+    </div>
+    <div id="suggestions" hidden>
+      <div id="matches" role="listbox" aria-label="Résultats"></div>
+      <p id="search-hint" class="help" role="status"></p>
+    </div>
+    <div id="picker-actions">
+      <button id="gps" class="text-btn" disabled><svg><use href="#locate"/></svg>Ma position</button>
+      <button id="pin-pick" class="text-btn" disabled><svg><use href="#pin"/></svg>Sur la carte</button>
+    </div>
+    <p id="hint" class="help" role="status"></p>
+    <button type="button" id="summary" class="road" aria-haspopup="dialog" hidden>
+      <svg><use href="#car"/></svg><span id="road-name"></span><svg><use href="#down"/></svg>
+    </button>
+    <p id="coverage" class="help" hidden></p>
+    <div id="route-error" role="alert" hidden></div>
+    <button id="source" class="source" hidden aria-haspopup="dialog">Vitesses simulées · Modèle expérimental<svg><use href="#info"/></svg></button>
+    <div class="fields">
+      <label>Départ dès<span class="select"><svg><use href="#clock"/></svg><select id="when" disabled></select><svg class="chevron"><use href="#down"/></svg></span></label>
+      <label>Attente max.<span class="select"><select id="flex" disabled><option value="15">15 min</option><option value="30" selected>30 min</option><option value="45">45 min</option><option value="60">60 min</option></select><svg class="chevron"><use href="#down"/></svg></span></label>
+    </div>
+    <div id="pending" role="status">Chargement du trajet…</div>
+    <div id="error" hidden><p role="alert"></p><button id="retry" class="text-btn">Réessayer</button></div>
+    <div id="advice" hidden>
+      <div class="line">
+        <h2 id="advice-title">Départ conseillé</h2>
+        <button id="explain" aria-label="Comment le départ est-il choisi ?" aria-haspopup="dialog"><svg><use href="#info"/></svg></button>
+      </div>
+      <div aria-live="polite" aria-atomic="true">
+        <strong id="best"></strong>
+        <div id="arrival"></div>
+        <p id="why"></p>
+      </div>
+      <button class="text-btn" id="compare" aria-haspopup="dialog">Comparer les départs<svg><use href="#arrow"/></svg></button>
+    </div>
+    <button class="primary" id="save" hidden disabled><svg><use href="#bookmark"/></svg><span>Ajouter aux favoris</span></button>
+    <div id="saved-status" role="status"></div>
+  </section>
+  <section class="atlas" aria-label="Trafic à Los Angeles">
+    <div id="map-area">
+      <canvas id="base-layer" aria-hidden="true"></canvas>
+      <canvas id="route-layer" role="img" aria-label="Carte des tronçons couverts de Los Angeles"></canvas>
+      <div id="markers"></div>
+    </div>
+    <button id="replay" class="replay floating" aria-haspopup="dialog" disabled>
+      <svg><use href="#replay-icon"/></svg><b id="replay-type">Historique</b><span id="day">19 juin 2012</span><svg class="chevron"><use href="#down"/></svg>
+    </button>
+    <div class="floating" id="pin-hint" hidden></div>
+    <div class="controls">
+      <button id="overview" class="floating" aria-label="Voir tout le réseau" title="Voir tout le réseau"><svg><use href="#map"/></svg></button>
+      <div class="floating">
+        <button id="zoom-in" aria-label="Agrandir la carte"><svg><use href="#plus"/></svg></button>
+        <button id="zoom-out" aria-label="Réduire la carte"><svg><use href="#minus"/></svg></button>
+      </div>
+      <button id="recenter" class="floating" aria-label="Recentrer sur le trajet" title="Recentrer sur le trajet"><svg><use href="#locate"/></svg></button>
+    </div>
+    <button class="floating" id="network-key" aria-haspopup="dialog" hidden>
+      <span class="legend"><span>Fluide</span><span>Dense</span><span>Très lent</span></span>
+      <svg><use href="#info"/></svg>
+    </button>
+    <div id="timeline" class="floating" hidden>
+      <div class="line">
+        <div class="reading"><label for="step"><span id="mode">Prévision à</span> <strong id="at"></strong></label><button id="inspect" aria-haspopup="dialog" title="Détail des vitesses"><svg><use href="#info"/></svg></button></div>
+        <div class="legend"><span>Fluide</span><span>Dense</span><span>Très lent</span></div>
+      </div>
+      <div class="playback">
+        <button id="playback" aria-label="Lire la prévision"><svg><use href="#play"/></svg></button>
+        <div class="scale">
+          <input type="range" min="0" max="12" step="1" value="0" id="step">
+          <div id="ticks" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+    <div class="attribution"><a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap contributors</a>
+    <a id="census" href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.2025.html" target="_blank" rel="noopener">U.S. Census · TIGER/Line® 2025</a></div>
+  </section>
+</main>
+<noscript>Activez JavaScript pour consulter les prévisions de trafic.</noscript>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="line modal-head"><h2 id="modal-title"></h2><button id="close" aria-label="Fermer"><svg><use href="#x"/></svg></button></div>
+  <div id="body"></div>
+</dialog>
+</body>
+</html>

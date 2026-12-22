@@ -1,0 +1,1866 @@
+{
+  "metadata": {
+    "results_path": "results/pilot-26/results.json",
+    "cpu": "Apple M4",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "torch": "2.7.1",
+    "threads": 4,
+    "interop_threads": 1,
+    "batch_size": 1,
+    "history_steps": 12,
+    "warmup": 30,
+    "repetitions": 200,
+    "timed_scope": "CPU model forward on a preallocated standardized float32 window",
+    "window": "equally spaced values from -1 to 1"
+  },
+  "models": {
+    "shared": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/shared-0.pt",
+            "sha256": "0b4197b0bcf607a83de6a9a1d988b966edc01bf213a7cf4e949a739e62bcafbe"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.160792,
+          "p95_ms": 0.2526794499999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/shared-1.pt",
+            "sha256": "cb5df694897ffd8bfdd932dc4397d8297620292fb17de035e7573f87cd1954b2"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1673125,
+          "p95_ms": 0.26695864999999985,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/shared-2.pt",
+            "sha256": "570a36cb359a0ee19c5feb6578bc3e2d846a416b47397174f10834eb4451fcc4"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1689795,
+          "p95_ms": 0.3465392499999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.16569466666666666,
+        "sd_seed_median_ms": 0.004326872725575991,
+        "mean_seed_p95_ms": 0.2887257833333332,
+        "sd_seed_p95_ms": 0.050574416300866336
+      }
+    },
+    "distance": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/distance-0.pt",
+            "sha256": "d572fe1675c5a294a18a4215a23dd6471db13c8c03f23e9ae8161d855c64ea0a"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19043749999999998,
+          "p95_ms": 0.45937559999999994,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/distance-1.pt",
+            "sha256": "e7b48e5dd3b9874479bad3b1ff1342d83587dc97aa57b62c83a9cc7a71a83a48"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.18047950000000001,
+          "p95_ms": 0.23551699999999984,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/distance-2.pt",
+            "sha256": "c70f0c722d4b1f57f7486e3bce62b37699d285eb78f2031f0defb8b1a5eb1824"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17918699999999999,
+          "p95_ms": 0.21751904999999996,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.183368,
+        "sd_seed_median_ms": 0.006156379760053785,
+        "mean_seed_p95_ms": 0.3041372166666666,
+        "sd_seed_p95_ms": 0.13474122715787784
+      }
+    },
+    "random_0": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_0-0.pt",
+            "sha256": "3ce6a4bd0ab55c67246d3db499f93d8f7588895f77f9bda47f4142fc9a300591"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19054149999999997,
+          "p95_ms": 0.7263499999999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_0-1.pt",
+            "sha256": "4cb008c6becb20e94a559c5f86ecb0d568b819dcfcf493563bf75986220234f2"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.185125,
+          "p95_ms": 0.28428159999999975,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_0-2.pt",
+            "sha256": "bd925cb98a7e613d716794888631139bb82f32fd1cb2944d3cde8a5a2d160d8c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1791875,
+          "p95_ms": 0.21548749999999997,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.18495133333333333,
+        "sd_seed_median_ms": 0.005678991907313586,
+        "mean_seed_p95_ms": 0.40870636666666654,
+        "sd_seed_p95_ms": 0.27722962575562404
+      }
+    },
+    "random_1": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_1-0.pt",
+            "sha256": "0f6029de688dbea8d7f646f481dbec793b616b771db3fb0aa65f01b9d8e16000"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.18162499999999998,
+          "p95_ms": 0.24264164999999996,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_1-1.pt",
+            "sha256": "0ae90fd83a82d81fd1de86e9d7c3ae56245bfb046fe7d047e2844b02a45b02ce"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.180042,
+          "p95_ms": 0.21760449999999992,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_1-2.pt",
+            "sha256": "3cad8de8215248ba26bac11ba6b2197a73b8366b81d2c463594db98ae3ef029b"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1786455,
+          "p95_ms": 0.19796874999999997,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.18010416666666668,
+        "sd_seed_median_ms": 0.0014907225037991763,
+        "mean_seed_p95_ms": 0.21940496666666662,
+        "sd_seed_p95_ms": 0.02239080746122911
+      }
+    },
+    "random_2": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_2-0.pt",
+            "sha256": "cbc9951fe339e054b21b29b44363098951865894a3d584ca3adc3771fdb19622"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.18254150000000002,
+          "p95_ms": 0.23325209999999996,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_2-1.pt",
+            "sha256": "6476de88b91cf451361f31ce517a22c00a7d4c91608a77737e14ebf50640c3ab"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.179958,
+          "p95_ms": 0.23173684999999994,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_2-2.pt",
+            "sha256": "59e04461b0e7077c0e05f434a67e5a65c43300a705e203563f6a1c90fc3abc62"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.179,
+          "p95_ms": 0.22638124999999973,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.18049983333333333,
+        "sd_seed_median_ms": 0.0018318687407490168,
+        "mean_seed_p95_ms": 0.23045673333333322,
+        "sd_seed_p95_ms": 0.003609871042133535
+      }
+    },
+    "random_3": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_3-0.pt",
+            "sha256": "008f0dca56321a8a1f52c1040e18db678ff80bc6d8a2dae0ef40f5cb12de5c02"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1785,
+          "p95_ms": 0.19797945,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_3-1.pt",
+            "sha256": "19286c32edabf4e686c22d9ee2b0b28ba499f4281faa2ef638615f455359f162"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.179417,
+          "p95_ms": 0.2145416499999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_3-2.pt",
+            "sha256": "a1000638bff5f3db94093a53439286d108091fc20f9ef778c97c67fd0e22b8de"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177854,
+          "p95_ms": 0.2175396,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17859033333333332,
+        "sd_seed_median_ms": 0.000785405839890002,
+        "mean_seed_p95_ms": 0.2100202333333333,
+        "sd_seed_p95_ms": 0.01053481245731659
+      }
+    },
+    "random_4": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_4-0.pt",
+            "sha256": "fc421508da4c919af1976d21c77f498340fa12a6597735cf0df7895947621120"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177708,
+          "p95_ms": 0.1946124999999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_4-1.pt",
+            "sha256": "b6793143229d1e1e114627ac59642ab7439c950705b9a6a5e9adbfc7f867ba63"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178729,
+          "p95_ms": 0.20056874999999993,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_4-2.pt",
+            "sha256": "9a1ec3f2b98176ca318c9cc169ab199f8c29b2872cd3f8535e26bb94fba8b752"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1805,
+          "p95_ms": 0.23197325,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.178979,
+        "sd_seed_median_ms": 0.0014126892793533844,
+        "mean_seed_p95_ms": 0.20905149999999995,
+        "sd_seed_p95_ms": 0.020072971773320004
+      }
+    },
+    "independent": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/independent-0.pt",
+            "sha256": "665a621dcb4d00eb86dc3b989cff37097625d1b712e309ca3d9a0c5cd58ccde2"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.391271,
+          "p95_ms": 0.43847709999999995,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/independent-1.pt",
+            "sha256": "da32d5c5565f578271dfee02f79876a0280ca3efe47510658e777afb804f34e4"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.39447849999999995,
+          "p95_ms": 0.4524732499999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/independent-2.pt",
+            "sha256": "40bad6a83b22e9f658d873366109065cceee3899d98cf5e921e2e5fc5b7ff4c3"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.3960625,
+          "p95_ms": 0.4396621999999998,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.3939373333333333,
+        "sd_seed_median_ms": 0.002441160396887785,
+        "mean_seed_p95_ms": 0.4435375166666665,
+        "sd_seed_p95_ms": 0.007761224977787551
+      }
+    },
+    "embedding": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/embedding-0.pt",
+            "sha256": "eff13905a2c2a2708d4c84fc6be3d7008e020b7809f235237975e7b5c3e8e5f6"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1661875,
+          "p95_ms": 0.19096074999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/embedding-1.pt",
+            "sha256": "305be1a2930052602fe6ccf9d9276efcd884be956fc9ae7b3d8b154f495223df"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.16583350000000002,
+          "p95_ms": 0.1836816,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/embedding-2.pt",
+            "sha256": "8b8e0d943efdf6d384d832e545ad9ecadbc687e34aa3ceaa5668486b9f157028"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1658125,
+          "p95_ms": 0.17451074999999996,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.1659445,
+        "sd_seed_median_ms": 0.00021070595625182116,
+        "mean_seed_p95_ms": 0.1830510333333333,
+        "sd_seed_p95_ms": 0.008243108378568944
+      }
+    },
+    "regional": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/regional-0.pt",
+            "sha256": "e71bf1e23b807590cde3ebf5882ddad0f2cef36030280e2be45c636abb5d8813"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.171125,
+          "p95_ms": 0.1828875,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/regional-1.pt",
+            "sha256": "71d9c4d4169a338afe9e72876f0a09e0862b68108aa3030c3f19c47802dbc5a4"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.171833,
+          "p95_ms": 0.1828979,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/regional-2.pt",
+            "sha256": "be698e8ef91860a9775158e0af2cd88154a5e28cef042b5b04f1a9ebc7b37ceb"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1701875,
+          "p95_ms": 0.179208,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.1710485,
+        "sd_seed_median_ms": 0.000825413078403788,
+        "mean_seed_p95_ms": 0.18166446666666666,
+        "sd_seed_p95_ms": 0.0021273688921607673
+      }
+    },
+    "no_edges": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/no_edges-0.pt",
+            "sha256": "123ae4fed607c172e298e73861f0f5c4ec63fe7d8a7af05110c668c851fc99e8"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178916,
+          "p95_ms": 0.18846939999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/no_edges-1.pt",
+            "sha256": "bec5644b1010b6d5988176153e9cca0431e1ab5d741cb7f1f3dae1e211e4f35f"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178292,
+          "p95_ms": 0.1871458,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/no_edges-2.pt",
+            "sha256": "36c7da57751b0e0c44ed326ce555054c8d054096c862b030946494f48a0236a3"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17983349999999998,
+          "p95_ms": 0.19682914999999984,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17901383333333332,
+        "sd_seed_median_ms": 0.0007753928574170083,
+        "mean_seed_p95_ms": 0.19081478333333327,
+        "sd_seed_p95_ms": 0.0052504698876226705
+      }
+    },
+    "distance_two_layers": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/distance_two_layers-0.pt",
+            "sha256": "09d087597dcf30e0a5ef0ea1e6231ec0c935a8e40798c575477d2f0d4b097271"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.2119375,
+          "p95_ms": 0.33657289999999984,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/distance_two_layers-1.pt",
+            "sha256": "d4f2c73e869ec9f4f6546bf2b2616c733e5c9ddca6249de07e11b08f40a248bb"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.206104,
+          "p95_ms": 0.23115275,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/distance_two_layers-2.pt",
+            "sha256": "297f0f199468c9c1621fe2a17fcfc011bb21d7b2a5ffc29046684327067be3c2"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.207896,
+          "p95_ms": 0.23672704999999983,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.20864583333333334,
+        "sd_seed_median_ms": 0.0029881629947734302,
+        "mean_seed_p95_ms": 0.26815089999999986,
+        "sd_seed_p95_ms": 0.05932070269410583
+      }
+    },
+    "binary": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/binary-0.pt",
+            "sha256": "25236ef86ec39c1a3396dad97ee2cb3e2f3c2408c21f29c91182880f14350564"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.181083,
+          "p95_ms": 0.2351725999999996,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/binary-1.pt",
+            "sha256": "dce4cc37088fbd92cb3f1e7639ae825d9064b657a82b535b93694152c05dad98"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178396,
+          "p95_ms": 0.20844134999999991,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/binary-2.pt",
+            "sha256": "79ef448172cd663a19f798bedb95c08cef4eb847db784d5088e8769a52d9f4c0"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1769795,
+          "p95_ms": 0.19079439999999998,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.1788195,
+        "sd_seed_median_ms": 0.0020842725949356926,
+        "mean_seed_p95_ms": 0.21146944999999984,
+        "sd_seed_p95_ms": 0.022343527049628737
+      }
+    },
+    "random_weighted_0": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_0-0.pt",
+            "sha256": "801eb26a2b453dc1faaca03e905014d76e157a3bb920e5616d7b275b28bbf9ec"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17652099999999998,
+          "p95_ms": 0.18321635,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_0-1.pt",
+            "sha256": "b7837f5eed99c2711924ec867720adfc6f16f5b41c7403077aee00feb63813f1"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1770835,
+          "p95_ms": 0.1870271,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_0-2.pt",
+            "sha256": "1c3b78de6d0c2edd6df1abae77d48927eee924831fcb717f307b3fc600e5356d"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177,
+          "p95_ms": 0.18525,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17686816666666666,
+        "sd_seed_median_ms": 0.00030354008521666276,
+        "mean_seed_p95_ms": 0.18516448333333332,
+        "sd_seed_p95_ms": 0.0019068137601332062
+      }
+    },
+    "degree_0": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/degree_0-0.pt",
+            "sha256": "ddbf5533c91ff0b3d5b861a8a0637163683ecc103a4a59beb66b55eb9928fc3d"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178354,
+          "p95_ms": 0.18789019999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/degree_0-1.pt",
+            "sha256": "3bb17503e44119893f6f2fa985704544542bcbc75ce16f3636a16636625c9382"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1773545,
+          "p95_ms": 0.18971839999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/degree_0-2.pt",
+            "sha256": "f7198d590c07b1393ff8701af8394a7c936c543e93de7430d16b518adcbcacbf"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1772705,
+          "p95_ms": 0.1861375,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17765966666666666,
+        "sd_seed_median_ms": 0.0006027753174553048,
+        "mean_seed_p95_ms": 0.18791536666666667,
+        "sd_seed_p95_ms": 0.0017905826491210286
+      }
+    },
+    "weight_0": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/weight_0-0.pt",
+            "sha256": "70ba12fbebc101bf311097cbf43d4ea0a37759f16a590af55f625fb065496e95"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177917,
+          "p95_ms": 0.18863334999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/weight_0-1.pt",
+            "sha256": "cfee807afec40e5d0835340a414580edbe1fec9646a25cc5a79f4118453b5b8c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1805205,
+          "p95_ms": 0.6370934499999936,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/weight_0-2.pt",
+            "sha256": "7b1993e4fb971128f1f20e814f9ba0cb2d1f8b91415f99f30c7a3450da722e32"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1785205,
+          "p95_ms": 0.1932098,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.178986,
+        "sd_seed_median_ms": 0.0013627438313931236,
+        "mean_seed_p95_ms": 0.3396455333333312,
+        "sd_seed_p95_ms": 0.25760761502846524
+      }
+    },
+    "random_weighted_1": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_1-0.pt",
+            "sha256": "3cc1d951bdcaa59074b81509f351d826df5b129e8cac55bf8581fe948b99efc6"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17804150000000002,
+          "p95_ms": 0.20705624999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_1-1.pt",
+            "sha256": "3ecd602e1366fde929bb5c61df3b447773a32a084e2ff3c2bd8d36d0583f429e"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177229,
+          "p95_ms": 0.18859855,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_1-2.pt",
+            "sha256": "66518ba42d304a36f0c22857dd6cfc8290b94558638bb37f1627c463c1df2c08"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17668699999999998,
+          "p95_ms": 0.18350829999999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17731916666666667,
+        "sd_seed_median_ms": 0.0006817368138316708,
+        "mean_seed_p95_ms": 0.19305436666666664,
+        "sd_seed_p95_ms": 0.012390206371398057
+      }
+    },
+    "degree_1": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/degree_1-0.pt",
+            "sha256": "979da4e1685271baff31448f9ef6ad6e6e19911bcda2d2e02a6df0d65c4c541b"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17733349999999998,
+          "p95_ms": 0.1836521,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/degree_1-1.pt",
+            "sha256": "66cc3f12be6850178c2c396a369e355b4aabe518ae7f86f51f59cd0deb3d392f"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177396,
+          "p95_ms": 0.1894021,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/degree_1-2.pt",
+            "sha256": "587d07112a5eee10556604d2937dee08363fa72e50e76e10c4b62784498d8aa0"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17710399999999998,
+          "p95_ms": 0.18796874999999996,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17727783333333333,
+        "sd_seed_median_ms": 0.00015375331974736247,
+        "mean_seed_p95_ms": 0.18700765,
+        "sd_seed_p95_ms": 0.0029930602913238982
+      }
+    },
+    "weight_1": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/weight_1-0.pt",
+            "sha256": "26bdfd8a853652269efe914e4954f38dc1ffd7c0dc0c375f3444adc2b87baadc"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17941649999999998,
+          "p95_ms": 0.19816669999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/weight_1-1.pt",
+            "sha256": "d2383f08cfca94205c9da20b90ecba7e4e704c8a23ce84604eea2bb539cf2a6e"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177292,
+          "p95_ms": 0.1899021,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/weight_1-2.pt",
+            "sha256": "bab6caffc8b78ccaaaa7a58bf6d063f04c8201a6adf6bfd1d86ccc9c95a26d4a"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177375,
+          "p95_ms": 0.19903189999999998,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17802783333333333,
+        "sd_seed_median_ms": 0.00120333643813079,
+        "mean_seed_p95_ms": 0.1957002333333333,
+        "sd_seed_p95_ms": 0.005039931088153217
+      }
+    },
+    "random_weighted_2": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_2-0.pt",
+            "sha256": "84363421d37d7905221c474f20ddd01acb9471d9d9b2cb614d22c1e928a2a381"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.180604,
+          "p95_ms": 0.2558797999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_2-1.pt",
+            "sha256": "790ea2632bab295a8a56703b62910edf455a4324db2e14ffd7dd93d26d682e36"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178396,
+          "p95_ms": 0.20645834999999993,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_2-2.pt",
+            "sha256": "2c9d0d950a1f9f6dbee17bb206ea1756745b99a7d3b3212dc572afd31c713b16"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177417,
+          "p95_ms": 0.19285769999999994,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17880566666666667,
+        "sd_seed_median_ms": 0.0016325171770408182,
+        "mean_seed_p95_ms": 0.21839861666666657,
+        "sd_seed_p95_ms": 0.03316434453077324
+      }
+    },
+    "degree_2": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/degree_2-0.pt",
+            "sha256": "c2735656d13cb4dc35e0d86b590e2ec3818dea77a5d1d46f020e1de6cc18dad0"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17702099999999998,
+          "p95_ms": 0.19278604999999996,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/degree_2-1.pt",
+            "sha256": "db4dc3867b1edc5f17dde3af37c532d0f7fbfb8e2dc13e9e7b46b2d14dee7010"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1827295,
+          "p95_ms": 0.5576521,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/degree_2-2.pt",
+            "sha256": "850bb3bc880cb527871ba29287799be59ecfc8d08e99416cd80e93e8f0f50ccb"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178625,
+          "p95_ms": 0.20606285,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.1794585,
+        "sd_seed_median_ms": 0.0029441101796637975,
+        "mean_seed_p95_ms": 0.3188336666666666,
+        "sd_seed_p95_ms": 0.20692933921848983
+      }
+    },
+    "weight_2": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/weight_2-0.pt",
+            "sha256": "f9f0ac62e561b8d30688619b995f14f8087a4bc716ef1ba417e506fd4cc2c655"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1775835,
+          "p95_ms": 0.19517325,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/weight_2-1.pt",
+            "sha256": "c53d47482d91e3556b8e434e25fa25b9131baee494a6bf88d3c81c91014e50e8"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177292,
+          "p95_ms": 0.19256934999999994,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/weight_2-2.pt",
+            "sha256": "a1d09391653ac9464e31067cafb1ec2ca40c6965e7ed72c6a4549be77789e0e5"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1775,
+          "p95_ms": 0.19438924999999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.1774585,
+        "sd_seed_median_ms": 0.00015011578864329838,
+        "mean_seed_p95_ms": 0.19404394999999997,
+        "sd_seed_p95_ms": 0.0013358509909417548
+      }
+    },
+    "random_weighted_3": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_3-0.pt",
+            "sha256": "a6895d8bde11a5f9764a12759608d199f53dd25024657e130c01bb2bf19493db"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17762499999999998,
+          "p95_ms": 0.1913056,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_3-1.pt",
+            "sha256": "fefc2e62acc193e4c6bd1875e13973bf89c980529cfed155ec559938b4b1bb1f"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17725,
+          "p95_ms": 0.19359794999999996,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_3-2.pt",
+            "sha256": "90293d73a5f38dace7ad0f5c80510f46d5bf9f66b648de3b2028214e45c0554c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17693799999999998,
+          "p95_ms": 0.1869167,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17727099999999998,
+        "sd_seed_median_ms": 0.0003439811041321855,
+        "mean_seed_p95_ms": 0.19060675,
+        "sd_seed_p95_ms": 0.0033950064628067967
+      }
+    },
+    "degree_3": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/degree_3-0.pt",
+            "sha256": "8e01e80f7231158368065188fd959bcd6ec0a1bd24ada5e18da3c48639a05e23"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17760399999999998,
+          "p95_ms": 0.1869274,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/degree_3-1.pt",
+            "sha256": "554f08363ea90e02b270371d9759e4e3b677bc0a170a358de790e8d9fac58da2"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1771665,
+          "p95_ms": 0.19323124999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/degree_3-2.pt",
+            "sha256": "c044bd6c1283c4c86eeb7b55e66eca6df7758c888aa19f45663d98af544c0ab8"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177125,
+          "p95_ms": 0.18994105,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.1772985,
+        "sd_seed_median_ms": 0.00026538321348569457,
+        "mean_seed_p95_ms": 0.19003323333333333,
+        "sd_seed_p95_ms": 0.003152935858978619
+      }
+    },
+    "weight_3": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/weight_3-0.pt",
+            "sha256": "4d4cbf4259caac6e3e71f8eb523f47c78ceca884c63b3d1863e3c89ab20aeb55"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178167,
+          "p95_ms": 0.19004939999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/weight_3-1.pt",
+            "sha256": "8dfcdda17b9a2ba5932eee8617fa46ce5fabc4603c209d86137190b8198a0165"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.181229,
+          "p95_ms": 0.3276847499999971,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/weight_3-2.pt",
+            "sha256": "a19aa9489bc384cbcf0c7e0bb1492cd5fa25bcbdd530aa193b217e877877503f"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19281199999999998,
+          "p95_ms": 0.7158579999999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.18406933333333333,
+        "sd_seed_median_ms": 0.007724611727027659,
+        "mean_seed_p95_ms": 0.41119738333333233,
+        "sd_seed_p95_ms": 0.27267093886806315
+      }
+    },
+    "random_weighted_4": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_4-0.pt",
+            "sha256": "fecba0505f2b03b7d918ae012d7ea09d4194258eb00ee535d9a11bcd80da3386"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.181896,
+          "p95_ms": 0.3057961499999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_4-1.pt",
+            "sha256": "eee9a48da15d2f1e24e01b31eb60b2940679cf9889bc1f773ba40db7c6892eeb"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17745850000000002,
+          "p95_ms": 0.20084794999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/random_weighted_4-2.pt",
+            "sha256": "662e2e525cc6f359a3d5d8c8c7ac2bd818806e217440c2e46de0127522d20d19"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.18006250000000001,
+          "p95_ms": 0.22253989999999996,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17980566666666667,
+        "sd_seed_median_ms": 0.002229870866963667,
+        "mean_seed_p95_ms": 0.24306133333333327,
+        "sd_seed_p95_ms": 0.05540196828950058
+      }
+    },
+    "degree_4": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/degree_4-0.pt",
+            "sha256": "71e23e0780e28ec5090923eb2b07abfcac4defec09f2046492c9ef02dd99fd82"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178292,
+          "p95_ms": 0.19720414999999994,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/degree_4-1.pt",
+            "sha256": "f34e2ff89e71cbf88acdf423591db938a9af3366a4868ad357310f3f504aea90"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.179875,
+          "p95_ms": 0.20612229999999993,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/degree_4-2.pt",
+            "sha256": "0621f9bb8d4871be0723f79545597e7eebd8a8ce9f7f73d8ead34fbc8ff491a5"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177771,
+          "p95_ms": 0.20104585,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.178646,
+        "sd_seed_median_ms": 0.0010957604665254154,
+        "mean_seed_p95_ms": 0.2014574333333333,
+        "sd_seed_p95_ms": 0.004473298613532663
+      }
+    },
+    "weight_4": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/weight_4-0.pt",
+            "sha256": "d9b050e7162d6b4481b46f143f62a5c53954ab69ab252a06a18bebf68e6eb2fc"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178625,
+          "p95_ms": 0.20435179999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/weight_4-1.pt",
+            "sha256": "e02f474aeee87c503a3408c4f71fa3a508d8dee1ab1dd5de3aff39fcb68e6aa5"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17810399999999998,
+          "p95_ms": 0.20362439999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/weight_4-2.pt",
+            "sha256": "2749d0aaea008ca5b21992b79be6d96f51458759c0469a75e8bc33123996c06f"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17825,
+          "p95_ms": 0.18978159999999997,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17832633333333334,
+        "sd_seed_median_ms": 0.0002687570154123222,
+        "mean_seed_p95_ms": 0.19925259999999997,
+        "sd_seed_p95_ms": 0.008210186260980934
+      }
+    },
+    "gated_distance": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_distance-0.pt",
+            "sha256": "6197dca2992a835287c824cc77ededb21c25b381f738175781292dfb5619d7f6"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19539600000000001,
+          "p95_ms": 0.21107114999999999,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_distance-1.pt",
+            "sha256": "8587ace1ddd3b80cd7d580b0236c219b33ebdfabd9acd9bb4d500aa6404b9dc2"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19414599999999999,
+          "p95_ms": 0.21070624999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_distance-2.pt",
+            "sha256": "141e650019b50985b6b79b0030f924f6f946204d6d47e450d703722ff66178da"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1950415,
+          "p95_ms": 0.21248605,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.19486116666666667,
+        "sd_seed_median_ms": 0.000644216643166996,
+        "mean_seed_p95_ms": 0.21142115,
+        "sd_seed_p95_ms": 0.0009401047867126446
+      }
+    },
+    "gated_random": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_random-0.pt",
+            "sha256": "50d66fc85f335ab84ede5a11decdbcf06af1f5ae3cc82ff40b0b7f488ff6a11b"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19402049999999998,
+          "p95_ms": 0.2159479,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_random-1.pt",
+            "sha256": "81a8332544f9fcd1a7d150a22a6df7a8ec100349e5cc2f44761da4014125ca01"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.194167,
+          "p95_ms": 0.21341904999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_random-2.pt",
+            "sha256": "41beb400f9cbd376f8d15486c14ade13fc003bba6a4a3397af69a1388a9fda4f"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.194375,
+          "p95_ms": 0.21238604999999997,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.19418749999999999,
+        "sd_seed_median_ms": 0.0001781368855683768,
+        "mean_seed_p95_ms": 0.21391766666666664,
+        "sd_seed_p95_ms": 0.0018325277053385571
+      }
+    },
+    "gated_no_edges": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_no_edges-0.pt",
+            "sha256": "311cc506806f807083f1657737bf5bb8353c73b77e9e14e0857e82600d530719"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.195291,
+          "p95_ms": 0.20266810000000002,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_no_edges-1.pt",
+            "sha256": "7b27e6144bc7013d01f98cf1e920ca9e749bc9acf18889078a8c01c0bcec3f9b"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19675,
+          "p95_ms": 0.2224146,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_no_edges-2.pt",
+            "sha256": "35e2a3c44c9bd59e30bbb650ea720c77b2cab58259ab3425eb937e32cc73d0d8"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1945,
+          "p95_ms": 0.20434549999999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.19551366666666667,
+        "sd_seed_median_ms": 0.00114140717245571,
+        "mean_seed_p95_ms": 0.2098094,
+        "sd_seed_p95_ms": 0.010948594337630737
+      }
+    },
+    "gated_mae": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_mae-0.pt",
+            "sha256": "b987b6c318d224f0366f7ff95b5f44481cf1f7e97c0db9a4b359670d0e63d795"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1938125,
+          "p95_ms": 0.20518365,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_mae-1.pt",
+            "sha256": "d5e2c3c3550c4f87b50abfc74a8a55eddee426444006f3af248306af0ad57c2c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.194542,
+          "p95_ms": 0.20576009999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_mae-2.pt",
+            "sha256": "98d79b8f4fa4868c1e5a1c173740394abe5b3b2dbcb4eaeabb949743079ea9da"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.191625,
+          "p95_ms": 0.20204729999999999,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.19332649999999998,
+        "sd_seed_median_ms": 0.001518014904406412,
+        "mean_seed_p95_ms": 0.20433035,
+        "sd_seed_p95_ms": 0.0019980769823758023
+      }
+    },
+    "gated_huber": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_huber-0.pt",
+            "sha256": "0bfcd5974b95666202a3f9818304655150a1c5df749f584c182ad07914dd8dfd"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19152049999999998,
+          "p95_ms": 0.19899134999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_huber-1.pt",
+            "sha256": "8e9195f71858a70a6934cd6f681a6260abf597ca32a61f35536f8c7db2cf9fdb"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.193271,
+          "p95_ms": 0.2018548,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_huber-2.pt",
+            "sha256": "cb77e599d361bf4f591cd2935f759750d2d0f483efbc1906dc74662eafebe733"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.19443749999999999,
+          "p95_ms": 0.2018771,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.19307633333333332,
+        "sd_seed_median_ms": 0.0014682110145797641,
+        "mean_seed_p95_ms": 0.20090775,
+        "sd_seed_p95_ms": 0.0016596885377985944
+      }
+    },
+    "gated_weighted": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_weighted-0.pt",
+            "sha256": "1dce6c37ce0b1412ddffbf59c049d91b9193bc667fdaf7c4c7237c25407272da"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.195021,
+          "p95_ms": 0.23331104999999988,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_weighted-1.pt",
+            "sha256": "8ee43dfc2bfbb9429f57514e9eac811fa614cc67ba7a9e452334986a87c65464"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.192917,
+          "p95_ms": 0.20285384999999995,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_weighted-2.pt",
+            "sha256": "b8ff9dabe5f8ea93ccb8da431d07349742cf70121e1a613693b306fa5a871145"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.192708,
+          "p95_ms": 0.2009726,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.19354866666666667,
+        "sd_seed_median_ms": 0.0012793530917355608,
+        "mean_seed_p95_ms": 0.21237916666666662,
+        "sd_seed_p95_ms": 0.01815193048413395
+      }
+    },
+    "distance_weighted": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/distance_weighted-0.pt",
+            "sha256": "5955e69b1a0e8d44e4699a1b043a32284b39d5833be53bfc0be880eff8e0da30"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177292,
+          "p95_ms": 0.18704405000000002,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/distance_weighted-1.pt",
+            "sha256": "473a335eed411ad2f19f8bc6ff1bf7cc5cc726d08f33a8322ea3639e629b868c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1781665,
+          "p95_ms": 0.19062324999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/distance_weighted-2.pt",
+            "sha256": "f3d5cc1d44ce125bc1270a1e5565d87423a27af6b17ad7d1db83e7a413ff581a"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17895850000000002,
+          "p95_ms": 0.18941039999999998,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17813900000000002,
+        "sd_seed_median_ms": 0.0008335902770546286,
+        "mean_seed_p95_ms": 0.1890259,
+        "sd_seed_p95_ms": 0.0018203154527443599
+      }
+    },
+    "optimizer_adam": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adam-0.pt",
+            "sha256": "e242abcc965cf8e5f0ca8c7bdae1888f260ab7b1f149f2f56ad86e33a001feee"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178542,
+          "p95_ms": 0.1939955,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adam-1.pt",
+            "sha256": "3522d541467700f4211f81f7d7b82c1fa469abceef4d4a15a74085d49087909f"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178,
+          "p95_ms": 0.19368475,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adam-2.pt",
+            "sha256": "2beb08d4e92ac80a5708d478c0e2809bb06012a925fcbb4e615261442b63515c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1775625,
+          "p95_ms": 0.18564375,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17803483333333334,
+        "sd_seed_median_ms": 0.0004906781871383026,
+        "mean_seed_p95_ms": 0.191108,
+        "sd_seed_p95_ms": 0.00473472939432656
+      }
+    },
+    "optimizer_adamw": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adamw-0.pt",
+            "sha256": "4abb2aad6cf1fa9214ad113213df593466ae5cb4e3685893e3a4cfaaeef2ba19"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.179146,
+          "p95_ms": 0.19618304999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adamw-1.pt",
+            "sha256": "551af5b030659a872a335d1f572264fd2f0373fde5207c75f1edbb9b8b58cc1b"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.176563,
+          "p95_ms": 0.18856074999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adamw-2.pt",
+            "sha256": "10c6605a827f400fcf4845f7bc995d27a5b271862c6bc12d44fc44434d2033bf"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.176542,
+          "p95_ms": 0.19105239999999998,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.177417,
+        "sd_seed_median_ms": 0.0014973947375358301,
+        "mean_seed_p95_ms": 0.19193206666666665,
+        "sd_seed_p95_ms": 0.003886544018254948
+      }
+    },
+    "optimizer_rmsprop": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_rmsprop-0.pt",
+            "sha256": "9b09e8dee44c49ef1915ae4752e4a1d5cfb73c9bdc9c855990f5f54987073079"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177375,
+          "p95_ms": 0.19099344999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_rmsprop-1.pt",
+            "sha256": "40b0cd28b915807d264e021b39e0609827665aa137bf8680a396cec12c338753"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1769795,
+          "p95_ms": 0.18768474999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_rmsprop-2.pt",
+            "sha256": "b6758add6a3f2ada1de16e3aa85c97b7583cc583f3f0c219f8bd76b471b05d0c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.176542,
+          "p95_ms": 0.18813124999999997,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.1769655,
+        "sd_seed_median_ms": 0.000416676433218871,
+        "mean_seed_p95_ms": 0.18893648333333332,
+        "sd_seed_p95_ms": 0.0017953201562209838
+      }
+    },
+    "optimizer_sgd": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_sgd-0.pt",
+            "sha256": "0ad6461cb66fb64484194ec9e457b81e4eb418e5f252b45b0f3a1c045cd16f21"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177208,
+          "p95_ms": 0.18957739999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_sgd-1.pt",
+            "sha256": "8e88e6c3865a741d76ebf2965ddeed6a2dca3561d60552814fc2e644a78f033d"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1779165,
+          "p95_ms": 0.19603364999999992,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_sgd-2.pt",
+            "sha256": "45de0708b5cca8a15cbdc51a06e7c091525a523365b51702c18481366b8d16fd"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1774795,
+          "p95_ms": 0.19093154999999995,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17753466666666667,
+        "sd_seed_median_ms": 0.0003574571069839474,
+        "mean_seed_p95_ms": 0.19218086666666662,
+        "sd_seed_p95_ms": 0.003404612329742278
+      }
+    },
+    "optimizer_adagrad": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adagrad-0.pt",
+            "sha256": "c992d84d54fbf1aceb61e26a8ba95954b89a091af0159b386248edffa544acf5"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1772085,
+          "p95_ms": 0.18816249999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adagrad-1.pt",
+            "sha256": "216cbef671e7a9d89765177af50a4a3ca09afe0c12b35262bf6f4f28ddaffe83"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178958,
+          "p95_ms": 0.22983509999999988,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/optimizer_adagrad-2.pt",
+            "sha256": "c49f7f0caca2c40ea21fe00cb4bc4f6614901d7574c975dd48a045a73b898a6a"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177312,
+          "p95_ms": 0.1896194,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17782616666666667,
+        "sd_seed_median_ms": 0.0009815615535122323,
+        "mean_seed_p95_ms": 0.20253899999999994,
+        "sd_seed_p95_ms": 0.023650337118316028
+      }
+    },
+    "gated_backbone": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_backbone-0.pt",
+            "sha256": "829ce6a3cd3cb7f43addeb7f67484de98c6da26bc1bde48b3923586efee9114c"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1780415,
+          "p95_ms": 0.18945864999999998,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_backbone-1.pt",
+            "sha256": "13984df9477a143f90f1e114138e0a4c181c3d177cdbef263c5b9e12a899f5df"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.177792,
+          "p95_ms": 0.19855565,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_backbone-2.pt",
+            "sha256": "4cecd725028bdd39978bf586665d0823b9c2ae6acd846418df85eb46271ea82a"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.17804150000000002,
+          "p95_ms": 0.19503924999999994,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.17795833333333333,
+        "sd_seed_median_ms": 0.00014404889216281146,
+        "mean_seed_p95_ms": 0.19435118333333332,
+        "sd_seed_p95_ms": 0.004587366243644974
+      }
+    },
+    "gated_weighted_backbone": {
+      "seeds": {
+        "0": {
+          "checkpoint": {
+            "path": "checkpoints/gated_weighted_backbone-0.pt",
+            "sha256": "d215ec5d034cecaf896c04f3e92284e5bb51f6b96d2c0463ccca85ad85aea046"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.178125,
+          "p95_ms": 0.19093124999999997,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "1": {
+          "checkpoint": {
+            "path": "checkpoints/gated_weighted_backbone-1.pt",
+            "sha256": "18b5239dcaa18e9fb169d3664875a57cea29095a9e16eb9f83b118b2bdaf4ce7"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1774585,
+          "p95_ms": 0.19442325,
+          "warmup": 30,
+          "repetitions": 200
+        },
+        "2": {
+          "checkpoint": {
+            "path": "checkpoints/gated_weighted_backbone-2.pt",
+            "sha256": "4053453f39a9644c10508b6f78b89ea4d234027cfa19cc1c3626b6713b7f68e7"
+          },
+          "sensor_count": 26,
+          "median_ms": 0.1780205,
+          "p95_ms": 0.18972535,
+          "warmup": 30,
+          "repetitions": 200
+        }
+      },
+      "aggregate": {
+        "seed_count": 3,
+        "mean_seed_median_ms": 0.177868,
+        "sd_seed_median_ms": 0.0003584658282179833,
+        "mean_seed_p95_ms": 0.19169328333333333,
+        "sd_seed_p95_ms": 0.0024398949164530347
+      }
+    }
+  }
+}

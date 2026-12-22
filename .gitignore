@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+.DS_Store
+data/raw/
+results/**/checkpoints/
+results/**/.experiment.lock
+.env*
+*.py[cod]
+.ipynb_checkpoints/
+.ruff_cache/
+.pytest_cache/
+kernel-ipc-*
+results/**/*.npz
+tmp/
+output/
+UrbanFlow_Smart_SAI7_G2_Supplement/

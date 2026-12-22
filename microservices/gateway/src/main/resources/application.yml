@@ -1,0 +1,31 @@
+server:
+  port: 8080
+spring:
+  application:
+    name: api-gateway
+  # A stopped container does not refuse connections, so the gateway must give up by itself.
+  http:
+    client:
+      connect-timeout: 2s
+      read-timeout: 30s
+  cloud:
+    gateway:
+      mvc:
+        routes:
+          - id: network
+            uri: ${NETWORK_URL:http://127.0.0.1:8081}
+            predicates:
+              - Path=/api/network/**
+          - id: traffic
+            uri: ${DATA_URL:http://127.0.0.1:8082}
+            predicates:
+              - Path=/api/observations/**,/api/data/**
+          # Without a broker (run_local.py), the forecast service answers from its archive.
+          - id: alerts
+            uri: ${ALERTS_URL:http://127.0.0.1:8083}
+            predicates:
+              - Path=/api/alerts/**
+          - id: forecast
+            uri: ${FORECAST_URL:http://127.0.0.1:8083}
+            predicates:
+              - Path=/api/predictions/**,/api/models,/api/commute/**

@@ -1,0 +1,131 @@
+name: urbanflow-smart
+x-spring-health: &spring-health
+  test: ["CMD-SHELL", "bash -ec 'exec 3<>/dev/tcp/127.0.0.1/$$SERVER_PORT; printf \"GET /health HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n\" >&3; head -1 <&3 | grep -q \" 200 \"'"]
+  interval: 5s
+  timeout: 4s
+  retries: 20
+  start_period: 8s
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: urbanflow
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Run ./start.sh}
+      NETWORK_PASSWORD: ${NETWORK_PASSWORD:?Run ./start.sh}
+      TRAFFIC_PASSWORD: ${TRAFFIC_PASSWORD:?Run ./start.sh}
+      FORECAST_PASSWORD: ${FORECAST_PASSWORD:?Run ./start.sh}
+      ALERT_PASSWORD: ${ALERT_PASSWORD:?Run ./start.sh}
+    volumes:
+      - db:/var/lib/postgresql/data
+      - ./postgres/01-init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      - ./postgres/02-alerts.sql:/docker-entrypoint-initdb.d/02-alerts.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U postgres -d urbanflow"]
+      interval: 4s
+      retries: 20
+
+  rabbitmq:
+    image: rabbitmq:4-alpine
+    hostname: rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: urbanflow
+      RABBITMQ_DEFAULT_PASS: ${RABBITMQ_PASSWORD:?Run ./start.sh}
+    volumes:
+      - events:/var/lib/rabbitmq
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "-q", "check_port_connectivity"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  road-network-service:
+    build: {context: ., dockerfile: Dockerfile.java, args: {MODULE: network}}
+    environment:
+      SERVER_PORT: "8081"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/urbanflow
+      SPRING_DATASOURCE_USERNAME: road_app
+      SPRING_DATASOURCE_PASSWORD: ${NETWORK_PASSWORD}
+    volumes:
+      - ./demo/sensors.csv:/app/demo/sensors.csv:ro
+      - ./demo/edges.csv:/app/demo/edges.csv:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck: *spring-health
+
+  traffic-data-service:
+    build: {context: ., dockerfile: Dockerfile.java, args: {MODULE: traffic}}
+    environment:
+      SERVER_PORT: "8082"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/urbanflow
+      SPRING_DATASOURCE_USERNAME: traffic_app
+      SPRING_DATASOURCE_PASSWORD: ${TRAFFIC_PASSWORD}
+    volumes:
+      - ./demo/observations.csv:/app/demo/observations.csv:ro
+    depends_on:
+      postgres: {condition: service_healthy}
+    healthcheck: *spring-health
+
+  ai-inference:
+    build: ./inference
+    volumes:
+      - ./inference/checkpoints:/app/checkpoints:ro
+    healthcheck:
+      test: ["CMD","python","-c","from urllib.request import urlopen;urlopen('http://127.0.0.1:8000/health',timeout=3)"]
+      interval: 6s
+      retries: 20
+
+  traffic-forecast-service:
+    build: {context: ., dockerfile: Dockerfile.java, args: {MODULE: forecast}}
+    environment:
+      SERVER_PORT: "8083"
+      NETWORK_URL: http://road-network-service:8081
+      DATA_URL: http://traffic-data-service:8082
+      AI_URL: http://ai-inference:8000
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/urbanflow
+      SPRING_DATASOURCE_USERNAME: forecast_app
+      SPRING_DATASOURCE_PASSWORD: ${FORECAST_PASSWORD}
+      EVENTS_ENABLED: "true"
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: urbanflow
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+    depends_on:
+      postgres: {condition: service_healthy}
+      road-network-service: {condition: service_healthy}
+      traffic-data-service: {condition: service_healthy}
+      ai-inference: {condition: service_healthy}
+    healthcheck: *spring-health
+
+  alert-service:
+    build: {context: ., dockerfile: Dockerfile.java, args: {MODULE: alerts}}
+    environment:
+      SERVER_PORT: "8084"
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/urbanflow
+      SPRING_DATASOURCE_USERNAME: alert_app
+      SPRING_DATASOURCE_PASSWORD: ${ALERT_PASSWORD}
+      RABBITMQ_HOST: rabbitmq
+      RABBITMQ_USERNAME: urbanflow
+      RABBITMQ_PASSWORD: ${RABBITMQ_PASSWORD}
+    depends_on:
+      postgres: {condition: service_healthy}
+      rabbitmq: {condition: service_healthy}
+    healthcheck: *spring-health
+
+  api-gateway:
+    build: {context: ., dockerfile: Dockerfile.java, args: {MODULE: gateway}}
+    ports:
+      - "127.0.0.1:${PORT:-8080}:8080"
+    environment:
+      SERVER_PORT: "8080"
+      NETWORK_URL: http://road-network-service:8081
+      DATA_URL: http://traffic-data-service:8082
+      FORECAST_URL: http://traffic-forecast-service:8083
+      ALERTS_URL: http://alert-service:8084
+    depends_on:
+      traffic-forecast-service: {condition: service_healthy}
+      alert-service: {condition: service_healthy}
+    healthcheck: *spring-health
+
+volumes:
+  events:
+  db:
