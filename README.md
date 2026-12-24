@@ -1,34 +1,34 @@
 # UrbanFlow Smart
 
-*Prévoir le trafic, anticiper la congestion, choisir la bonne heure de départ*
+*Forecast traffic, anticipate congestion, choose the right departure time*
 
-**EMSI Marrakech · SAI-7 · Groupe 2 · Sujet 2.8**
+**EMSI Marrakech · SAI-7 · Group 2 · Subject 2.8**
 
-## Présentation
+## Overview
 
-UrbanFlow Smart prévoit la vitesse du trafic par pas de cinq minutes sur une heure et signale les vitesses prévues sous 40 mph (64 km/h). Des modèles LSTM et GCN-LSTM sont servis par une architecture de microservices, avec une carte pour comparer les heures de départ.
+UrbanFlow Smart forecasts traffic speed in five-minute steps over one hour and flags forecast speeds below 40 mph (64 km/h). LSTM and GCN-LSTM models are served by a microservice architecture, with a map to compare departure times.
 
-L'application rejoue des mesures historiques de Los Angeles (PeMSD7-M, 2012). Elle n'est pas connectée à des capteurs en direct.
+The application replays historical measurements from Los Angeles (PeMSD7-M, 2012). It is not connected to live sensors.
 
-## Pourquoi UrbanFlow Smart ?
+## Why UrbanFlow Smart?
 
-### Prévision du trafic
-À partir des 12 dernières mesures d'un capteur, les modèles prévoient les 12 suivantes. Le GCN-LSTM utilise aussi les capteurs voisins.
+### Traffic forecasting
+From the last 12 measurements of a sensor, the models forecast the next 12. The GCN-LSTM also uses the neighbouring sensors.
 
-### Alertes de congestion
-Une alerte est créée quand la vitesse prévue passe sous 40 mph. Elle est classée modérée, ou forte sous 25 mph.
+### Congestion alerts
+An alert is created when the forecast speed drops below 40 mph. It is rated moderate, or severe below 25 mph.
 
-### Choix de l'heure de départ
-Le conducteur choisit un trajet sur la carte et compare 13 départs sur une heure. Le calcul de l'itinéraire se fait dans le navigateur.
+### Choice of departure time
+The driver picks a route on the map and compares 13 departures over one hour. The route is computed in the browser.
 
-### Résistance aux pannes
-Les alertes passent par RabbitMQ et une table d'envoi (*outbox*). Si le service d'alertes ou RabbitMQ s'arrête, les prévisions continuent et les événements attendent.
+### Fault tolerance
+Alerts go through RabbitMQ and an *outbox* table. If the alert service or RabbitMQ stops, forecasts continue and the events wait.
 
-### Résultats vérifiables
-Chaque prévision archivée garde la version du modèle et peut être comparée aux vitesses mesurées.
+### Verifiable results
+Each archived forecast keeps the model version and can be compared with the measured speeds.
 
-### Mode Marrakech expérimental
-Un LSTM entraîné à Los Angeles est appliqué à des vitesses simulées ou importées par CSV. Sa précision à Marrakech n'est pas connue.
+### Experimental Marrakech mode
+An LSTM trained on Los Angeles is applied to speeds that are simulated or imported from CSV. Its accuracy in Marrakech is not known.
 
 ## Technologies
 
@@ -44,53 +44,53 @@ Un LSTM entraîné à Los Angeles est appliqué à des vitesses simulées ou imp
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apachemaven&logoColor=white)
 ![OpenStreetMap](https://img.shields.io/badge/OpenStreetMap-7EBC6F?style=for-the-badge&logo=openstreetmap&logoColor=white)
 
-## Architecture logicielle
+## Software architecture
 
-![Architecture d'UrbanFlow Smart : une passerelle, cinq microservices, PostgreSQL et RabbitMQ](microservices/figures/architecture.png)
+![UrbanFlow Smart architecture: one gateway, five microservices, PostgreSQL and RabbitMQ](microservices/figures/architecture-en.png)
 
-| Composant | Rôle |
+| Component | Role |
 | --- | --- |
-| `api-gateway` | Point d'entrée unique, interface web et routage |
-| `road-network-service` | Capteurs et liens du graphe routier |
-| `traffic-data-service` | Vitesses mesurées et imports CSV |
-| `traffic-forecast-service` | Contrôle, coordination, archivage et évaluation des prévisions |
-| `ai-inference` | Exécution des modèles PyTorch |
-| `alert-service` | Réception des événements et stockage des alertes |
+| `api-gateway` | Single entry point, web interface and routing |
+| `road-network-service` | Sensors and links of the road graph |
+| `traffic-data-service` | Measured speeds and CSV imports |
+| `traffic-forecast-service` | Validation, coordination, archiving and evaluation of forecasts |
+| `ai-inference` | Runs the PyTorch models |
+| `alert-service` | Receives events and stores alerts |
 
-Le [diagramme de séquence](microservices/figures/sequence.png) détaille une demande de prévision.
+The [sequence diagram](microservices/figures/sequence-en.png) details one forecast request.
 
-## Sommaire
+## Table of contents
 
-- [Présentation](#présentation)
-- [Architecture logicielle](#architecture-logicielle)
-- [Documentation de l'API](#documentation-de-lapi)
-- [Démarrage](#démarrage)
-  - [Prérequis](#prérequis)
+- [Overview](#overview)
+- [Software architecture](#software-architecture)
+- [API documentation](#api-documentation)
+- [Getting started](#getting-started)
+  - [Prerequisites](#prerequisites)
   - [Installation](#installation)
-- [Utilisation](#utilisation)
-- [Étude de deep learning](#étude-de-deep-learning)
+- [Usage](#usage)
+- [Deep learning study](#deep-learning-study)
 - [Documents](#documents)
-- [Contribuer](#contribuer)
+- [Contributing](#contributing)
 - [Contact](#contact)
-- [Licence](#licence)
+- [License](#license)
 
 ---
 
-## Documentation de l'API
+## API documentation
 
-Toutes les requêtes passent par la passerelle : `http://127.0.0.1:8080`.
+All requests go through the gateway: `http://127.0.0.1:8080`.
 
-| Méthode et chemin | Résultat |
+| Method and path | Result |
 | --- | --- |
-| `POST /api/predictions` | Crée une prévision |
-| `GET /api/predictions/{id}` | Lit une prévision archivée |
-| `GET /api/predictions/{id}/evaluation` | Compare la prévision aux vitesses mesurées |
-| `GET /api/alerts` | Liste les dernières alertes |
-| `GET /api/models` | Liste les modèles et leurs versions |
-| `GET /api/network/graphs/1` | Renvoie le graphe des capteurs |
-| `POST /api/data/import` | Importe des observations CSV |
+| `POST /api/predictions` | Creates a forecast |
+| `GET /api/predictions/{id}` | Reads an archived forecast |
+| `GET /api/predictions/{id}/evaluation` | Compares the forecast with the measured speeds |
+| `GET /api/alerts` | Lists the latest alerts |
+| `GET /api/models` | Lists the models and their versions |
+| `GET /api/network/graphs/1` | Returns the sensor graph |
+| `POST /api/data/import` | Imports CSV observations |
 
-Exemple :
+Example:
 
 ```bash
 curl http://127.0.0.1:8080/api/predictions \
@@ -98,100 +98,102 @@ curl http://127.0.0.1:8080/api/predictions \
   -d '{"graphId":1,"sensorIds":[126],"model":"gcn_lstm","horizonSteps":12,"issuedAt":"2012-06-19T07:30:00"}'
 ```
 
-La [liste complète des opérations](microservices/README.md#services-et-contrats) se trouve dans le guide de l'application.
+The [full list of operations](microservices/README.md#services-et-contrats) is in the application guide (in French).
 
-### Captures d'écran
+### Screenshots
 
-#### Carte des trajets à Los Angeles
-![Carte des trajets à Los Angeles avec les vitesses prévues](microservices/rapport/figures/screen-la.png)
+The application interface is in French.
 
-#### Page d'analyse : prévision et vitesse mesurée
-![Page d'analyse comparant la prévision à la vitesse mesurée](microservices/rapport/figures/screen-analysis.png)
+#### Route map in Los Angeles
+![Route map in Los Angeles with the forecast speeds](microservices/rapport/figures/screen-la.png)
 
-#### Historique des prévisions et des alertes
-![Historique des prévisions archivées et des alertes reçues](microservices/rapport/figures/screen-alerts.png)
+#### Analysis page: forecast and measured speed
+![Analysis page comparing the forecast with the measured speed](microservices/rapport/figures/screen-analysis.png)
+
+#### Forecast and alert history
+![History of archived forecasts and received alerts](microservices/rapport/figures/screen-alerts.png)
 
 ---
 
-## Démarrage
+## Getting started
 
-### Prérequis
+### Prerequisites
 
-- **Docker** avec Compose v2, et environ 2,5 Go de mémoire libre
-- **Git** pour récupérer le code
-- Un navigateur web
+- **Docker** with Compose v2, and about 2.5 GB of free memory
+- **Git** to get the code
+- A web browser
 
-Java, Maven et les bibliothèques Python sont installés dans les images Docker. Sous Windows, utilisez un terminal WSL.
+Java, Maven and the Python libraries are installed inside the Docker images. On Windows, use a WSL terminal.
 
 ### Installation
 
-1. **Cloner le dépôt**
+1. **Clone the repository**
    ```bash
    git clone https://github.com/imranelak1/UrbanFlow-Smart-DeepLearning.git
    cd UrbanFlow-Smart-DeepLearning/microservices
    ```
 
-2. **Construire et lancer l'application**
+2. **Build and start the application**
    ```bash
    sh start.sh
    ```
 
-Le script crée un fichier `.env` avec des mots de passe aléatoires, puis attend que les huit conteneurs soient prêts. Le premier lancement télécharge les images et les dépendances.
+The script creates a `.env` file with random passwords, then waits until the eight containers are ready. The first run downloads the images and dependencies.
 
-## Utilisation
+## Usage
 
-**Accéder à l'application**
+**Open the application**
 
-- Carte des trajets : `http://127.0.0.1:8080`
-- Analyse et historique : `http://127.0.0.1:8080/analyse.html`
+- Route map: `http://127.0.0.1:8080`
+- Analysis and history: `http://127.0.0.1:8080/analyse.html`
 
-Exécutez les commandes suivantes depuis le dossier `microservices`.
+Run the following commands from the `microservices` folder.
 
-1. Voir l'état des conteneurs
+1. Show the state of the containers
 
 ```bash
 docker compose ps
 ```
 
-2. Voir les journaux
+2. Show the logs
 
 ```bash
 docker compose logs -f traffic-forecast-service alert-service
 ```
 
-3. Vérifier l'application de bout en bout (Python 3)
+3. Check the application end to end (Python 3)
 
 ```bash
 python3 tests/verify.py --base-url http://127.0.0.1:8080
 ```
 
-4. Arrêter l'application en gardant les données
+4. Stop the application and keep the data
 
 ```bash
 docker compose down
 ```
 
-Si le port 8080 est occupé, lancez `PORT=8090 sh start.sh`.
+If port 8080 is in use, run `PORT=8090 sh start.sh`.
 
-## Étude de deep learning
+## Deep learning study
 
-L'étude compare les modèles LSTM et GCN-LSTM sur un corridor de 26 capteurs. Les erreurs ci-dessous portent sur neuf jours de test et douze horizons.
+The study compares LSTM and GCN-LSTM models on a corridor of 26 sensors. The errors below cover nine test days and twelve horizons.
 
-| Méthode | MAE (mph) | RMSE (mph) | Utilisation |
+| Method | MAE (mph) | RMSE (mph) | Use |
 | --- | ---: | ---: | --- |
-| Dernière vitesse connue | 4,032 | 8,059 | Référence simple |
-| LSTM partagé | 4,065 | 7,299 | Servi par l'application |
-| GCN-LSTM | 4,050 | 7,009 | Servi par l'application |
-| GCN-LSTM, moyenne de trois modèles | 3,973 | 6,977 | Étude hors ligne |
-| Combinaison finale | 3,085 | 5,622 | Étude hors ligne |
+| Last known speed | 4.032 | 8.059 | Simple baseline |
+| Shared LSTM | 4.065 | 7.299 | Served by the application |
+| GCN-LSTM | 4.050 | 7.009 | Served by the application |
+| GCN-LSTM, average of three models | 3.973 | 6.977 | Offline study |
+| Final combination | 3.085 | 5.622 | Offline study |
 
-**Dans Google Colab**
+**In Google Colab**
 
-1. Téléchargez [UrbanFlow_Smart_Colab.ipynb](UrbanFlow_Smart_Colab.ipynb).
-2. Importez-le dans [Google Colab](https://colab.research.google.com/).
-3. Choisissez **Exécution → Tout exécuter**. Un environnement CPU suffit.
+1. Download [UrbanFlow_Smart_Colab.ipynb](UrbanFlow_Smart_Colab.ipynb).
+2. Import it into [Google Colab](https://colab.research.google.com/).
+3. Choose **Runtime → Run all**. A CPU runtime is enough.
 
-**En local**, avec Python 3.12 sous macOS ou Linux, depuis la racine du dépôt :
+**Locally**, with Python 3.12 on macOS or Linux, from the root of the repository:
 
 ```bash
 python3.12 -m venv .venv
@@ -203,41 +205,41 @@ cp -R UrbanFlow_Smart_SAI7_G2_Supplement/results/. results/
 python verify_replay.py
 ```
 
-Ces commandes rejouent les prévisions sans réentraînement. Le [guide des expériences](BENCHMARK.md) explique comment entraîner les modèles.
+These commands replay the forecasts without retraining. The [experiment guide](BENCHMARK.md) (in French) explains how to train the models.
 
 ## Documents
 
-| Document | Liens |
+| Document | Links |
 | --- | --- |
-| Rapport final | [Français](microservices/rapport/UrbanFlow_Smart_Rapport_Final_FR.pdf) · [English](microservices/rapport/UrbanFlow_Smart_Rapport_Final_EN.pdf) · [Sources LaTeX](microservices/rapport/) |
-| Article de deep learning | [PDF](UrbanFlow_Smart_SAI7_G2_article_revise.pdf) · [Notebook et article (ZIP)](UrbanFlow_Smart_SAI7_G2_Livrable_DeepLearning.zip) · [Supplément (ZIP)](UrbanFlow_Smart_SAI7_G2_Supplement.zip) |
-| Application | [Guide complet](microservices/README.md) · [Travaux pratiques](microservices/COURS-ET-TP.md) · [Mesures](microservices/mesures/) |
-| Données | [Provenance et format](data/README.md) |
+| Final report | [English](microservices/rapport/UrbanFlow_Smart_Rapport_Final_EN.pdf) · [French](microservices/rapport/UrbanFlow_Smart_Rapport_Final_FR.pdf) · [LaTeX sources](microservices/rapport/) |
+| Deep learning article | [PDF](UrbanFlow_Smart_SAI7_G2_article_revise.pdf) · [Notebook and article (ZIP)](UrbanFlow_Smart_SAI7_G2_Livrable_DeepLearning.zip) · [Supplement (ZIP)](UrbanFlow_Smart_SAI7_G2_Supplement.zip) |
+| Application (in French) | [Full guide](microservices/README.md) · [Practical work](microservices/COURS-ET-TP.md) · [Measurements](microservices/mesures/) |
+| Data (in French) | [Source and format](data/README.md) |
 
-## Contribuer
+## Contributing
 
-1. Créez un fork du dépôt
-2. Créez une branche
-3. Validez vos modifications
-4. Poussez la branche
-5. Ouvrez une Pull Request
+1. Fork the repository
+2. Create a branch
+3. Commit your changes
+4. Push the branch
+5. Open a Pull Request
 
 ## Contact
 
-Pour une question ou un problème, ouvrez une [issue](https://github.com/imranelak1/UrbanFlow-Smart-DeepLearning/issues).
+For a question or a problem, open an [issue](https://github.com/imranelak1/UrbanFlow-Smart-DeepLearning/issues).
 
-**Équipe**
+**Team**
 
 - Imrane Lakniti ([@imranelak1](https://github.com/imranelak1))
 - Soufiane Fijaoui
 - Aymen El-Byazi ([@aymen-elbyazi](https://github.com/aymen-elbyazi))
 
-**Encadrants :** Pr. M. Lachgar et Pr. Oudghiri
+**Supervisors:** Pr. M. Lachgar and Pr. Oudghiri
 
-## Licence
+## License
 
-Aucune licence n'a encore été choisie pour le code. Les données PeMSD7-M gardent leurs propres conditions. Les données routières proviennent d'OpenStreetMap, © [les contributeurs d'OpenStreetMap](https://www.openstreetmap.org/copyright), sous licence ODbL 1.0.
+No license has been chosen for the code yet. The PeMSD7-M data keep their own terms. The road data come from OpenStreetMap, © [OpenStreetMap contributors](https://www.openstreetmap.org/copyright), under the ODbL 1.0 license.
 
 ---
 
-**UrbanFlow Smart** - Prévoir le trafic, anticiper la congestion, choisir la bonne heure de départ
+**UrbanFlow Smart** - Forecast traffic, anticipate congestion, choose the right departure time
