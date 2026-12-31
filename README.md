@@ -12,9 +12,9 @@ The application replays historical measurements from Los Angeles (PeMSD7-M, 2012
 
 ## Video
 
-A 95-second presentation of the project, in English with subtitles. Click the image to watch it.
+A 95-second presentation of the project, with subtitles. It plays here without sound. [Watch it with sound](docs/video/UrbanFlow_Smart_Video.mp4).
 
-[![Watch the UrbanFlow Smart video](docs/video/poster.png)](docs/video/UrbanFlow_Smart_Video.mp4)
+[![Watch the UrbanFlow Smart video](docs/video/UrbanFlow_Smart_Video.gif)](docs/video/UrbanFlow_Smart_Video.mp4)
 
 ## Why UrbanFlow Smart?
 
