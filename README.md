@@ -10,6 +10,12 @@ UrbanFlow Smart forecasts traffic speed in five-minute steps over one hour and f
 
 The application replays historical measurements from Los Angeles (PeMSD7-M, 2012). It is not connected to live sensors.
 
+## Video
+
+A 95-second presentation of the project, in English with subtitles. Click the image to watch it.
+
+[![Watch the UrbanFlow Smart video](docs/video/poster.png)](docs/video/UrbanFlow_Smart_Video.mp4)
+
 ## Why UrbanFlow Smart?
 
 ### Traffic forecasting
