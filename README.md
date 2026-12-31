@@ -14,6 +14,8 @@ The application replays historical measurements from Los Angeles (PeMSD7-M, 2012
 
 A 95-second presentation of the project, with sound and subtitles. [Open the video file](docs/video/UrbanFlow_Smart_Video.mp4).
 
+https://github.com/user-attachments/assets/abeb4fc1-ebfd-4c39-bd02-a2201f9db0b2
+
 ## Why UrbanFlow Smart?
 
 ### Traffic forecasting
